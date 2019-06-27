@@ -1,4 +1,4 @@
-## Sixth SC Workshop on Best Practices for HPC Training and Education
+## Sixth SC Workshop on Best Practices for HPC Training and Education: BPHTE19
 #### Page on SC 2019:
 https://sc19.supercomputing.org/presentation/?id=wksp140&sess=sess104
 #### Official Website:
