@@ -1,4 +1,10 @@
 # Welcome to the freeCompilerCamp wiki!
+## workshop
+Two candidate workshops
+* [more info about workshops](https://github.com/chunhualiao/freeCompilerCamp/wiki/SC-workshops)
+
+We do have one separate repo for the workshop submission
+* Please check https://www.overleaf.com/5476569856vgcqzcjyrntp 
 
 ## Rough Work allocation
 * Anjia: the website, the framework, ROSE related tutorials
