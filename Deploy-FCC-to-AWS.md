@@ -48,6 +48,25 @@ cd ~/freeCompilerCamp/play-with-compilers
 go get -v -d -t ./...
 cd ~/.go/src/github.com/play-with-docker/play-with-docker
 dep ensure
+```
+
+5. Start the server
+
+```bash
 cd ~/freeCompilerCamp/play-with-compilers
 sudo docker-compose up
 ```
+
+## Main Website Deployment
+
+OS: Ubuntu 18.04
+
+1. Clone FCC repository
+
+```bash
+# download the source code to proper folder.
+# here we use user home folder as example
+cd ~
+git clone https://github.com/chunhualiao/freeCompilerCamp.git
+```
+ 
