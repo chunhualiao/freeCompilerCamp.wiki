@@ -1,5 +1,5 @@
 # Welcome to the freeCompilerCamp wiki!
-## workshop
+## Workshop
 Two candidate workshops
 * [more info about workshops](https://github.com/chunhualiao/freeCompilerCamp/wiki/SC-workshops)
 
@@ -13,9 +13,10 @@ We do have one separate repo for the workshop submission
 ## Current Live Website
 
 #### Prototype of Play-With-Compiler. 
-http://ouankou.com
+http://lab.freecompilercamp.org
 #### Prototype of Compiler-Classroom.
-http://kaffeineko.com 
+http://freecompilercamp.org 
 
-Please check the following issue for the workaround to access Compiler-Classroom demo.
-https://github.com/chunhualiao/freeCompilerCamp/issues/10
+## Deployment
+
+[[Deploy-FCC-to-AWS]]
