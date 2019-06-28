@@ -46,6 +46,7 @@ https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
 ```bash
+cd ~/freeCompilerCamp/play-with-compilers/dockerfiles/dind
 sudo docker image rm franela/dind
 sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile -t franela/dind .
 ```
