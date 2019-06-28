@@ -2,7 +2,7 @@
 
 FreeCompilerCamp (FCC) is composed of two parts, the main website that contains the tutorials and the Play-With-Compiler (PWC) server that contains the sandbox for users. 
 
-The main website is hosted by Jekyll on the port 4000. Optionally, You could use ```Apache/Nginx``` to forward the corresponding request on the port 80 to 4000 if the main website and PWC are not deploy on the same server. For example, forward ```classroom.mydomain.com``` to ```classroom.mydomain.com:4000``` for user's convenience. 
+The main website is hosted by ```Jekyll``` on the port 4000. Optionally, You could use ```Apache/Nginx``` to forward the corresponding request on the port 80 to 4000 if the main website and PWC are not deploy on the same server. For example, forward ```classroom.mydomain.com``` to ```classroom.mydomain.com:4000``` for user's convenience. 
 
 The PWC is hosted by ```haproxy```, which is functionally similar with ```Nginx``` and also listens to the port 80. It cannot run simultaneously with ```Apache/Nginx``` because one port can be only listened by one program.
 
@@ -29,6 +29,7 @@ sudo apt install go-dep golang-go docker-compose
 ```
 
 3. Customization
+
 The PWC address must be updated in the configuration.
 
 https://github.com/chunhualiao/freeCompilerCamp/blob/ded9f97012bf88d434963cf32166f38b2960e5f0/play-with-compilers/config/config.go#L58
@@ -37,6 +38,16 @@ https://github.com/chunhualiao/freeCompilerCamp/blob/ded9f97012bf88d434963cf3216
 cd ~/freeCompilerCamp/play-with-compilers
 # edit your own domain for Play-With-Compiler server
 vim config/config.go
+```
+
+The PWC sandbox can be modified as well.
+
+https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile
+
+After making proper changes, remove the current ```dind``` image if any and build a new one.
+```bash
+sudo docker image rm franela/dind
+sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile -t franela/dind .
 ```
 
 4. Setup environment
