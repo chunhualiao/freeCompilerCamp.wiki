@@ -6,11 +6,18 @@ The main website is hosted by ```Jekyll``` on the port 4000. Optionally, You cou
 
 The PWC is hosted by ```haproxy```, which is functionally similar with ```Nginx``` and also listens to the port 80. It cannot run simultaneously with ```Apache/Nginx``` because one port can be only listened by one program.
 
-## Play-With-Compiler Deployment
+## Prerequisite
 
 OS: Ubuntu 18.04
 
-1. Clone FCC repository
+1. Enable kernel modules:
+
+```bash
+sudo modprobe overlay
+sudo modprobe xt_ipvs
+```
+
+2. Clone FCC repository
 
 ```bash
 # download the source code to proper folder.
@@ -19,7 +26,7 @@ cd ~
 git clone https://github.com/chunhualiao/freeCompilerCamp.git
 ```
 
-2. Install required packages
+3. Install required packages
 
 Follow the official guide to install docker.
 https://docs.docker.com/install/linux/docker-ce/ubuntu/
@@ -28,45 +35,43 @@ https://docs.docker.com/install/linux/docker-ce/ubuntu/
 sudo apt install go-dep golang-go docker-compose
 ```
 
-3. Customization
 
-The PWC address must be updated in the configuration.
+## Play-With-Compiler Deployment
 
-https://github.com/chunhualiao/freeCompilerCamp/blob/ded9f97012bf88d434963cf32166f38b2960e5f0/play-with-compilers/config/config.go#L58
+1. Customization
 
+PWC sandbox can use the default docker image as follows.
 ```bash
-cd ~/freeCompilerCamp/play-with-compilers
-# edit your own domain for Play-With-Compiler server
-vim config/config.go
+git pull franela/dind
 ```
 
-The PWC sandbox can be modified as well.
-
-https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile
+Or a customized docker image can be provided. An example to build FCC sandbox image is given.
+Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). First two are used for environment preparation. The third one is to customize the sandbox.
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers/dockerfiles/dind
 sudo docker image rm franela/dind
-sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile -t franela/dind .
+sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_docker:0.1 .
+sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_dind:0.1 .
+sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t franela/dind .
 ```
 
-4. Setup environment
-
-```bash
-mkdir ~/.go
-export GOPATH=~/.go
-cd ~/freeCompilerCamp/play-with-compilers
-go get -v -d -t ./...
-cd ~/.go/src/github.com/play-with-docker/play-with-docker
-dep ensure
-```
-
-5. Start the server
+2. Start the server
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
-sudo docker-compose up
+docker run -d \
+        -e DIND_IMAGE=franela/dind \
+        -e GOOGLE_RECAPTCHA_DISABLED=true \
+        -e MAX_PROCESSES=10000 \
+        -e EXPIRY=4h \
+        --name pwd \
+        -p <pt1>:3000 \
+        -p 443:3001 \
+        -v /var/run/docker.sock:/var/run/docker.sock -v sessions:/app/pwd/ \
+        --restart always \
+        franela/play-with-docker:latest ./play-with-docker --name pwd --cname host1 --save ./pwd/sessions
 ```
 
 ## Main Website Deployment
@@ -82,3 +87,13 @@ cd ~
 git clone https://github.com/chunhualiao/freeCompilerCamp.git
 ```
  
+
+## Reference
+
+[Official guide of PWD deployment](https://github.com/play-with-docker/play-with-docker/blob/master/README.md)
+
+[Deploying PWD in your own infrastructure](https://github.com/play-with-docker/play-with-docker/wiki/Deploying-PWD-in-your-own-infrastructure)
+
+[Running Play with Docker on AWS](https://www.n0r1sk.com/post/running-play-with-docker-on-aws/)
+
+[Deploying play-with-docker.com on my machine](https://jmkhael.io/deploying-play-with-docker-com-on-my-machine/)
