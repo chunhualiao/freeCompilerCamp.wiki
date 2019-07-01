@@ -42,7 +42,7 @@ sudo apt install go-dep golang-go docker-compose
 
 PWC sandbox can use the default docker image as follows.
 ```bash
-git pull franela/dind
+sudo docker pull franela/dind
 ```
 
 Or a customized docker image can be provided. An example to build FCC sandbox image is given.
@@ -61,13 +61,13 @@ sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fr
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
-docker run -d \
+sudo docker run -d \
         -e DIND_IMAGE=franela/dind \
         -e GOOGLE_RECAPTCHA_DISABLED=true \
         -e MAX_PROCESSES=10000 \
         -e EXPIRY=4h \
         --name pwd \
-        -p <pt1>:3000 \
+        -p 80:3000 \
         -p 443:3001 \
         -v /var/run/docker.sock:/var/run/docker.sock -v sessions:/app/pwd/ \
         --restart always \
@@ -86,7 +86,13 @@ OS: Ubuntu 18.04
 cd ~
 git clone https://github.com/chunhualiao/freeCompilerCamp.git
 ```
- 
+
+2. Start server
+
+```bash
+cd ~/freeCompilerCamp/compiler-classroom 
+sudo docker-compose up
+```
 
 ## Reference
 
