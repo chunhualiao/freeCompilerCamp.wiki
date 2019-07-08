@@ -4,7 +4,7 @@ There are two locations that need to be checked.One is the landing page written 
 Take the autoPar tutorial as example.
 https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/_posts/2019-07-01-rose-autopar.markdown
 
-Create a Markdown file named ```2019-07-01-rose-autopar.markdown``` and put it in the folder ```freeCompilerCamp/blob/master/compiler-classroom/_posts```.
+Create a Markdown file named ```2019-07-01-rose-autopar.markdown``` and put it in the folder ```freeCompilerCamp/compiler-classroom/_posts```.
 
 #### 1. Update headers
 
@@ -25,6 +25,24 @@ To customize the sandbox, please check [Deploy FCC to AWS](https://github.com/ch
 
 Check the landing page of main website. https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/index.html
 
+To add a new tutorial to existing classroom like ROSE, go to ROSe section and insert a link. The targeted link is the file name mentioned above without date and extension. For example, the address to ```2019-07-01-rose-autopar.markdown``` is ```/rose-autopar```. A proper title should be provided as well.
+
+The modified section is shown as follows.
+```html
+<h3>ROSE</h3>
+<ul>
+    <li><a href="/new-directive-rose">Adding new directive in OpenMP (ROSE) &raquo</a></li>
+    <li><a href="/rose-autopar">autoPar - Auto parallelization tool in ROSE &raquo</a></li>
+</ul>
+```
+
+If a new class room is also needed. Then create a new section with tag ```h3``` and first and then insert the tutorial within the new section.
+```html
+<h3>New Classroom</h3>
+<ul>
+    <li><a href="/new-tutorial">A tutorial for new tool &raquo</a></li>
+</ul>
+```
 
 
 
