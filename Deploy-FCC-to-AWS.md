@@ -41,7 +41,7 @@ sudo apt install go-dep golang-go docker-compose
 sudo apt install nginx
 ```
 
-Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for FCC.
+Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for PWC.
 
 Add current user, such as ```user1``` to ```docker``` group.
 
