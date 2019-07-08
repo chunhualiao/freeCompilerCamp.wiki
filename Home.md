@@ -19,6 +19,11 @@ http://freecompilercamp.org
 
 ## Deployment
 
-[[Deploy-FCC-to-AWS]]
+[[Deploy FCC to AWS]]
 
 [[Setup FCC Domain]]
+
+## Update FCC
+
+[[Add New Tutorial]]
+
