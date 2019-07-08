@@ -4,7 +4,8 @@ FreeCompilerCamp (FCC) is composed of two parts, the main website that contains 
 
 The main website is hosted by ```Jekyll``` on the port 4000. Optionally, You could use ```Apache/Nginx``` to forward the corresponding request on the port 80 to 4000 if the main website and PWC are not deploy on the same server. For example, forward ```classroom.mydomain.com``` to ```classroom.mydomain.com:4000``` for user's convenience. 
 
-The PWC is hosted by ```haproxy```, which is functionally similar with ```Nginx``` and also listens to the port 80. It cannot run simultaneously with ```Apache/Nginx``` because one port can be only listened by one program.
+The PWC server is hosted by ```haproxy```, which is functionally similar with ```Nginx``` and also listens to the port 80. It cannot run simultaneously with ```Apache/Nginx``` because one port can be only listened by one program.
+It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We only need to run ```pwd``` to work with the main website. Then it won't conflict with http server.
 
 ## Prerequisite
 
@@ -35,6 +36,18 @@ https://docs.docker.com/install/linux/docker-ce/ubuntu/
 sudo apt install go-dep golang-go docker-compose
 ```
 
+```bash
+# install nginx or apache, not both
+sudo apt install nginx
+```
+
+Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for FCC.
+
+Add current user, such as ```user1``` to ```docker``` group.
+
+```bash
+sudo usermod -aG user1 docker 
+```
 
 ## Play-With-Compiler Deployment
 
@@ -42,32 +55,59 @@ sudo apt install go-dep golang-go docker-compose
 
 PWC sandbox can use the default docker image as follows.
 ```bash
-sudo docker pull franela/dind
+docker pull franela/dind
 ```
 
-Or a customized docker image can be provided. An example to build FCC sandbox image is given.
+Or optionally, a customized docker image can be provided instead. An example to build FCC sandbox image is given.
 Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). First two are used for environment preparation. The third one is to customize the sandbox.
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers/dockerfiles/dind
-sudo docker image rm franela/dind
-sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_docker:0.1 .
-sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_dind:0.1 .
-sudo docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t franela/dind .
+docker image rm franela/dind
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_docker:0.1 .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_dind:0.1 .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t franela/dind .
 ```
 
-2. Start the server
+2. Setup domain
+
+Check the configuration file ```config\config.go and go to the following line.
+```go
+flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
+```
+Change ```localhost``` to ```lab.mydomain.com``` mentioned above.
+
+3. Create ```l2``` container
+
+```bash
+mkdir ~/.go
+export GOPATH=$HOME/.go
+cd ~/freeCompilerCamp/play-with-compilers
+go get -v -d -t ./...
+cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
+dep ensure
+cd $HOME/freeCompilerCamp/play-with-compilers
+docker-compose up
+```
+The last step will fail but that's file. It is only used to generate ```l2``` docker container, which is required by next step.
+Remove generated ```pwd```container.
+```bash
+docker stop pwd
+docker rm pwd
+```
+
+4. Start the server
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
-sudo docker run -d \
+docker run -d \
         -e DIND_IMAGE=franela/dind \
         -e GOOGLE_RECAPTCHA_DISABLED=true \
         -e MAX_PROCESSES=10000 \
         -e EXPIRY=4h \
         --name pwd \
-        -p 80:3000 \
+        -p 5010:3000 \
         -p 443:3001 \
         -v /var/run/docker.sock:/var/run/docker.sock -v sessions:/app/pwd/ \
         --restart always \
@@ -76,23 +116,28 @@ sudo docker run -d \
 
 ## Main Website Deployment
 
-OS: Ubuntu 18.04
+1. Setup domain
 
-1. Clone FCC repository
-
-```bash
-# download the source code to proper folder.
-# here we use user home folder as example
-cd ~
-git clone https://github.com/chunhualiao/freeCompilerCamp.git
+Check the configuration file ```compiler-classroom\_config.yml and go to the line starting with ```url:```. The domain for the main website should be filled here.
+```
+url: "http://mydomain.com"
+```
+Check the line starting with ```pwdurl:```. The domain for the PWC server should be added.
+```
+pwdurl: http://lab.mydomain.com
 ```
 
 2. Start server
 
 ```bash
 cd ~/freeCompilerCamp/compiler-classroom 
-sudo docker-compose up
+docker-compose up
 ```
+
+## Setup Nginx
+
+Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FCC.
+https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FCC-Domain
 
 ## Reference
 
