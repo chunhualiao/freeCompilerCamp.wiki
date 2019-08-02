@@ -1,4 +1,8 @@
-There are two locations that need to be checked.One is the landing page written in plain HTML, where adding a link the the page of new tutorial. The other is the page of new tutorial written in Markdown. After editing these two files, restart the Jekyll server to update the main website.
+Adding a tutorial involves two web pages.
+* One is the home page written in plain HTML, in which you need to add a link to the page of the new tutorial. 
+* The other is the page of new tutorial written in Markdown. 
+
+After editing these two files, restart the Jekyll server to update the main website.
 
 ### Tutorial Page
 Take the autoPar tutorial as example.
