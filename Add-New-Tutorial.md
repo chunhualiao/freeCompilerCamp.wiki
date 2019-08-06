@@ -22,7 +22,8 @@ For example, the following code ```echo HELLO``` contained in ```.term1``` code 
 
 #### 3. Update sandbox docker image (optionally)
 
-Currently in the sandbox, basic development tools have been installed, such as ```gcc```, ```llvm``` and ```vim```. If any other tool is required for number of tutorials, it might be better to add them in the docker image instead of install them manually over and over in each tutorial.
+Currently in the sandbox terminal, basic development tools have been installed, such as ```gcc```, ```rose```, ```llvm``` and ```vim```. If any other tool is required for your tutorials, you can either ask the visitors to install them as part of your tutorials. Or you can add them in the docker image.
+
 To customize the sandbox, please check [Deploy FCC to AWS](https://github.com/chunhualiao/freeCompilerCamp/wiki/Deploy-FCC-to-AWS).
 
 ## Landing Page
