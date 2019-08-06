@@ -30,7 +30,7 @@ To customize the sandbox, please check [Deploy FCC to AWS](https://github.com/ch
 
 Check the landing page of main website. https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/index.html
 
-To add a new tutorial to existing classroom like ROSE, go to ROSe section and insert a link. The targeted link is the file name mentioned above without date and extension. For example, the address to ```2019-07-01-rose-autopar.markdown``` is ```/rose-autopar```. A proper title should be provided as well.
+To add a new tutorial for a supported compiler like ROSE, go to the ROSE section and insert a link to your tutorial page. The targeted link is the file name mentioned above without date and extension. For example, the address to ```2019-07-01-rose-autopar.markdown``` is ```/rose-autopar```. A proper title should be provided as well.
 
 The modified section is shown as follows.
 ```html
