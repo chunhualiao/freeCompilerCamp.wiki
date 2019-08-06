@@ -1,4 +1,5 @@
-A list of hands-on tutorials
+A list of hands-on tutorials 
+
 # Play with build-in ROSE Tools
 * Play with built-in ROSE tools: purpose, just guide readers to use a few examples as input, use existing tools, show the output. Most tools are already put onn demo.rosecompiler.org. You just port them to be commandline tutorials.  talk to Weijie about how to run this, She is working on demo rosecompiler. She should know how to run these tools.
   * call graph analysis:  see the demo site
@@ -7,6 +8,7 @@ A list of hands-on tutorials
   * autoPar: Select 2-3 example input and command lines from https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/autoPar
 
 # Write your own ROSE-based Tools
+Essentially move how-tos from https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/How-tos to the website. For example:
 * Get familiar with AST
   *  add this tutorial into freecompiler camp: https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/How_to_visualize_AST
 * Write your first source code analyzer
