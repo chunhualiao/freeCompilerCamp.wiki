@@ -2,7 +2,7 @@ Adding a tutorial involves two web pages.
 * One is the home page written in plain HTML, in which you need to add a link to the page of the new tutorial. 
 * The other is the page of a new tutorial written in Markdown. 
 
-After editing these two files, restart the Jekyll server to update the main website.
+After editing these two files, you can push the changes. The main website has a cron job to automatically update itself based on changes to this repo.
 
 ### Tutorial Page
 Take the autoPar tutorial as example.
