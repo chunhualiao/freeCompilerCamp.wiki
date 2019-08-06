@@ -5,10 +5,10 @@ Adding a tutorial involves two web pages.
 After editing these two files, you can push the changes. The main website has a cron job to automatically update itself based on changes to this repo.
 
 ### Tutorial Page
-Take the autoPar tutorial as example.
+Take the autoPar tutorial as an example.
 https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/_posts/2019-07-01-rose-autopar.markdown
 
-Create a Markdown file named ```2019-07-01-rose-autopar.markdown``` and put it in the folder ```freeCompilerCamp/compiler-classroom/_posts```.
+You can create a new similar Markdown file named ```2019-07-01-rose-your-tutorial.markdown``` and put it in the folder ```freeCompilerCamp/compiler-classroom/_posts```.
 
 #### 1. Update headers
 
