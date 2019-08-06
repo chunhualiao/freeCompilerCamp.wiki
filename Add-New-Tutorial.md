@@ -1,6 +1,6 @@
 Adding a tutorial involves two web pages.
 * One is the home page written in plain HTML, in which you need to add a link to the page of the new tutorial. 
-* The other is the page of new tutorial written in Markdown. 
+* The other is the page of a new tutorial written in Markdown. 
 
 After editing these two files, restart the Jekyll server to update the main website.
 
