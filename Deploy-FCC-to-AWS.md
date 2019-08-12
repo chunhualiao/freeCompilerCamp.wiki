@@ -65,9 +65,9 @@ After making proper changes, remove the current ```dind``` image if any and buil
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers/dockerfiles/dind
 docker image rm franela/dind
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_docker:0.1 .
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t FCC_dind:0.1 .
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t franela/dind .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fcc_docker:0.1 .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_dind:0.1 .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela/dind .
 ```
 
 2. Setup domain
