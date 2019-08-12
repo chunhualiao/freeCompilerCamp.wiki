@@ -46,8 +46,10 @@ Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settin
 Add current user, such as ```user1``` to ```docker``` group.
 
 ```bash
-sudo usermod -aG user1 docker 
+sudo usermod -aG docker user1 
 ```
+
+And then logout and login the user once. This is needed to make sure the user is added to the group.
 
 ## Play-With-Compiler Deployment
 
