@@ -72,7 +72,7 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela
 
 2. Setup domain
 
-Check the configuration file ```config\config.go and go to the following line.
+Goto the play-with-compiler directory (```cd ~/freeCompilerCamp/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
 ```go
 flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
 ```
