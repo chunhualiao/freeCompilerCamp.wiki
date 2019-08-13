@@ -33,13 +33,15 @@ Follow the official guide to install docker.
 https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
 ```bash
+sudo apt-get update
 sudo apt install go-dep golang-go docker-compose
 ```
 
 ```bash
 # install nginx or apache, not both
-sudo apt install nginx
+sudo apt install apache2
 ```
+Please follow the official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
 
 Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for PWC.
 
@@ -71,6 +73,8 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fcc_doc
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_dind:0.1 .
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela/dind .
 ```
+
+`Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
 2. Setup domain
 
