@@ -55,7 +55,9 @@ And then logout and login the user once. This is needed to make sure the user is
 
 ## Play-With-Compiler Deployment
 
-1. Customization
+Total deployment time can range anywhere between 5-8 hours. Majority of the time will be spent in building the docker files. Rest of the time is spent in making sure of all prerequisites and other deployment steps.
+
+1. Customization of Docker
 
 PWC sandbox can use the default docker image as follows.
 ```bash
@@ -74,7 +76,7 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_d
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela/dind .
 ```
 
-`Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
+Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. <span style="color:red">Building this docker file will take around 4-6 hours based upon the speed of your system.</span>
 
 2. Setup domain
 
