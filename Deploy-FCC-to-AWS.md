@@ -76,7 +76,7 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_d
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela/dind .
 ```
 
-Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. <span style="color:red">Building this docker file will take around 4-6 hours based upon the speed of your system.</span>
+Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
 2. Setup domain
 
