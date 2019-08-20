@@ -6,7 +6,9 @@ There are three important files which need to be updated:
 
 To build a docker file we use the following command:
 
-`docker build --build-arg docker_storage_driver=vfs -f <docker_file_name> -t <image_name> .`
+```bash
+docker build --build-arg docker_storage_driver=vfs -f <docker_file_name> -t <image_name> .
+```
 
 In our case we will build the three files individually in the order Dockerfile.base, Dockerfile.middle and the Dockerfile.dind
 ```bash
