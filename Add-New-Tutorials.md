@@ -16,9 +16,19 @@ Add title, author, date and so on.
 
 #### 2. Add content
 
-Write freely in Markdown. For the code only for browsing, use a pair of triple backticks \`\`\` to include them.
-For the code clickable and executed in the sandbox, use ```.term1``` as code snippet type.
-For example,  ```echo HELLO``` contained in ```.term1``` code snippet will print ``HELLO`` in the sandbox terminal.
+Write freely in Markdown. 
+
+Some special syntax: 
+* For the code only for browsing, use a pair of triple backticks \`\`\` to include them.
+* For the code clickable and executed in the sandbox, use ```.term1``` as code snippet type.
+
+For example,  in the following example, ```echo HELLO``` contained in ```.term1``` code snippet will print ``HELLO`` in the sandbox terminal.
+
+```
+```.term1
+echo HELLO
+```
+```
 
 There are some built-in environment variables to faciliate the creation of command lines:
 * For ROSE: $ROSE_BUILD, 
