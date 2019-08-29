@@ -15,3 +15,5 @@ http://freecompilercamp.org
   * [[ROSE tutorial outline]]
 * [[Docker Files]]
 
+## Publication
+* [[SC workshops]]
