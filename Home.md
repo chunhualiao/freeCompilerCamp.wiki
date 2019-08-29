@@ -25,7 +25,7 @@ http://freecompilercamp.org
 
 ## Update FCC
 
-[[Add New Tutorial]]
+[[Add New Tutorials]]
 
 ## Updating docker files
 
