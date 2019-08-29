@@ -25,9 +25,9 @@ Some special syntax:
 For example,  in the following example, ```echo HELLO``` contained in ```.term1``` code snippet will print ``HELLO`` in the sandbox terminal.
 
 ```
-```.term1
-echo HELLO
-```
+  ```.term1
+  echo HELLO
+  ```
 ```
 
 There are some built-in environment variables to faciliate the creation of command lines:
