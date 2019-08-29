@@ -8,7 +8,7 @@ After editing these two files, you can push the changes. The main website has a 
 Take the autoPar tutorial as an example.
 https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/_posts/2019-07-01-rose-autopar.markdown
 
-You can create a new similar Markdown file named ```2019-07-01-rose-your-tutorial.markdown``` and put it in the folder ```freeCompilerCamp/compiler-classroom/_posts```.
+You can create a new similar Markdown file named ```2019-07-01-rose-your-tutorial.markdown``` and put it in the folder ```freeCompilerCamp/compiler-classroom/_posts```. Please note that the file must follow the date-tutorial-name.markdown convention to be linked to a parent web page later. 
 
 #### 1. Update headers
 
