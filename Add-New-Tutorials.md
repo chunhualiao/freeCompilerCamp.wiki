@@ -18,7 +18,11 @@ Add title, author, date and so on.
 
 Write freely in Markdown. For the code only for browsing, use a pair of triple backticks \`\`\` to include them.
 For the code clickable and executed in the sandbox, use ```.term1``` as code snippet type.
-For example, the following code ```echo HELLO``` contained in ```.term1``` code snippet will print ``HELLO`` in the sandbox terminal.
+For example,  ```echo HELLO``` contained in ```.term1``` code snippet will print ``HELLO`` in the sandbox terminal.
+
+There are some built-in environment variables to faciliate the creation of command lines:
+* For ROSE: $ROSE_BUILD, 
+* For Clang/LLVM: $LLVM_PATH, $LLVM_BUILD, $LLVM_SRC
 
 #### 3. Update sandbox docker image (optionally)
 
