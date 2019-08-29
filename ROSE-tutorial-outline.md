@@ -12,4 +12,13 @@ Essentially move how-tos from https://en.wikibooks.org/wiki/ROSE_Compiler_Framew
 * Get familiar with AST
   *  add this tutorial into freecompiler camp: https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/How_to_visualize_AST
 * Write your first source code analyzer
+   * simple visitor pattern traversal
+
+https://github.com/rose-compiler/rose/blob/develop/tutorial/SampleMakefile
+ 
+https://github.com/rose-compiler/rose/blob/develop/tutorial/visitorTraversal.C 
+
+https://github.com/rose-compiler/rose/blob/develop/tutorial/inputCode_ExampleTraversals.C
+
 * write your first code translator
+   * code instrumentation
