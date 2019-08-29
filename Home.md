@@ -12,5 +12,6 @@ http://freecompilercamp.org
 ## Update FCC
 
 * [[Add New Tutorials]]
-*  [[Docker Files]]
+  * [[ROSE tutorial outline]]
+* [[Docker Files]]
 
