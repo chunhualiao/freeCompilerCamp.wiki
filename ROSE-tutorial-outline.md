@@ -1,4 +1,5 @@
 A list of hands-on tutorials 
+ Convert existing LaTex tutorials into Markdown formats: https://github.com/rose-compiler/rose/tree/develop/docs/Rose/Tutorial
 
 # Play with build-in ROSE Tools
 * Play with built-in ROSE tools: purpose, just guide readers to use a few examples as input, use existing tools, show the output. Most tools are already put onn demo.rosecompiler.org. You just port them to be commandline tutorials.  talk to Weijie about how to run this, She is working on demo rosecompiler. She should know how to run these tools.
