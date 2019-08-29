@@ -1,5 +1,16 @@
 A list of hands-on tutorials 
- Convert existing LaTex tutorials into Markdown formats: https://github.com/rose-compiler/rose/tree/develop/docs/Rose/Tutorial
+
+# Existing ROSE Tutorials in pdf format
+
+Convert existing LaTex tutorials into Markdown formats: https://github.com/rose-compiler/rose/tree/develop/docs/Rose/Tutorial
+
+http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf
+
+https://github.com/rose-compiler/rose/blob/develop/tutorial/SampleMakefile
+ 
+https://github.com/rose-compiler/rose/blob/develop/tutorial/visitorTraversal.C 
+
+https://github.com/rose-compiler/rose/blob/develop/tutorial/inputCode_ExampleTraversals.C
 
 # Play with build-in ROSE Tools
 * Play with built-in ROSE tools: purpose, just guide readers to use a few examples as input, use existing tools, show the output. Most tools are already put onn demo.rosecompiler.org. You just port them to be commandline tutorials.  talk to Weijie about how to run this, She is working on demo rosecompiler. She should know how to run these tools.
@@ -14,12 +25,6 @@ Essentially move how-tos from https://en.wikibooks.org/wiki/ROSE_Compiler_Framew
   *  add this tutorial into freecompiler camp: https://en.wikibooks.org/wiki/ROSE_Compiler_Framework/How_to_visualize_AST
 * Write your first source code analyzer
    * simple visitor pattern traversal
-
-https://github.com/rose-compiler/rose/blob/develop/tutorial/SampleMakefile
- 
-https://github.com/rose-compiler/rose/blob/develop/tutorial/visitorTraversal.C 
-
-https://github.com/rose-compiler/rose/blob/develop/tutorial/inputCode_ExampleTraversals.C
 
 * write your first code translator
    * code instrumentation
