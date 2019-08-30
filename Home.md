@@ -8,6 +8,7 @@ http://freecompilercamp.org
 
 * [[Deploy FCC to AWS]]
 * [[Setup FCC Domain]]
+* [[Start and Stop FreeCC]]
 
 ## Update FCC
 
