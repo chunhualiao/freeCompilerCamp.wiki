@@ -45,3 +45,17 @@ docker run -d \
         --restart always \
         franela/play-with-docker:latest ./play-with-docker --name pwd --cname host1 --save ./pwd/sessions
 ```
+
+### Start training website
+
+```bash
+# enter freeCC/compiler-classroom folder.
+docker-compose up -d
+```
+
+### Restart training website
+
+```bash
+# enter freeCC/compiler-classroom folder.
+docker-compose restart
+```
