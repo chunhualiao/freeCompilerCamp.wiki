@@ -1,10 +1,10 @@
-The FCC domain ```freecompilercamp.org``` is managed on GoDaddy. Assume the IP of server hosting FCC is ```<aws_ip>```.
+The FreeCC domain ```freecompilercamp.org``` is managed on GoDaddy. Assume the IP of server hosting FreeCC is ```<aws_ip>```.
 
-## Point FCC domain to ```<aws_ip>```
+## Point FreeCC domain to ```<aws_ip>```
 
 On the Godaddy website, go to the DNS setting of ```freecompilercamp.org```. Add three new entries and the subdomains are ```@```, ```www``` and ```classroom```. They refer to domains ```freecompilercamp.org``` and ```www.freecompilercamp.org``` and ```classroom.freecompilercamp.org```, respectively. Add another entry for PWC sandbox server, which has ```lab``` as the subdomain. Let them both point to ```<aws_ip>```. Keep the rest sections as default values. Save and wait for one hour or more until the entries take effect.
 
-## Setup the server to process the FCC domain.
+## Setup the server to process the FreeCC domain.
 
 The server may only open a few specific ports due to security concerns. Other than common ports 80 and 443, we may need at least two more ports ```<pt1>``` and ```<pt2>```, corresponding to the main website and PWC sandbox server.
 
