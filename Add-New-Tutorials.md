@@ -28,6 +28,14 @@ There are some built-in environment variables to faciliate the creation of comma
 * For ROSE: $ROSE_BUILD, 
 * For Clang/LLVM: $LLVM_PATH, $LLVM_BUILD, $LLVM_SRC
 
+Sometimes you want to insert a figure into your tutorial. You need to 
+* First create the figure and save it into a png file
+* Upload the png file to top_dir/compiler-classroom/images
+* Inside of your tutorial, add a link to the figure: 
+```
+![Your wonderful figure caption here](/images/your_figure_name.png)
+```
+
 #### 3. Update sandbox docker image (optionally)
 
 Currently in the sandbox terminal, basic development tools have been installed, such as ```gcc```, ```rose```, ```llvm``` and ```vim```. If any other tool is required for your tutorials, you can either ask the visitors to install them as part of your tutorials. Or you can add them in the docker image.
