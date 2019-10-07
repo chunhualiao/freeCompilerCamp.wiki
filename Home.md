@@ -6,11 +6,11 @@ http://freecompilercamp.org
 
 ## Deployment
 
-* [[Deploy FCC to AWS]]
-* [[Setup FCC Domain]]
+* [[Deploy FreeCC to AWS]]
+* [[Setup FreeCC Domain]]
 * [[Start and Stop FreeCC]]
 
-## Update FCC
+## Update FreeCC
 
 * [[Add New Tutorials]]
   * [[ROSE tutorial outline]]
