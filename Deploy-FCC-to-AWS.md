@@ -113,7 +113,7 @@ docker run -d \
         -e DIND_IMAGE=franela/dind \
         -e GOOGLE_RECAPTCHA_DISABLED=true \
         -e MAX_PROCESSES=10000 \
-        -e EXPIRY=4h \
+        -e EXPIRY=2h \
         --name pwd \
         -p 5010:3000 \
         -p 443:3001 \
@@ -121,6 +121,7 @@ docker run -d \
         --restart always \
         franela/play-with-docker:latest ./play-with-docker --name pwd --cname host1 --save ./pwd/sessions
 ```
+In the code above, -e EXPIRY=1h is used to specify the expiration time for each terminal, we changed it from the default 4h to 2h.
 
 ## Main Website Deployment
 
