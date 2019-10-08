@@ -1,0 +1,3 @@
+There are quite some new concepts and terms for beginners who want to understand more about this framework. We list them in this page
+* [Jekyll](https://jekyllrb.com/):  Jekyll is a simple, extendable, static site generator. It accepts input text written in your favorite markup language and generate a corresponding static website. Throughout that process you can tweak how you want the site URLs to look, what data gets displayed in the layout, and more.
+** GitHub Pages are powered by Jekyll: you write markdown text files. Jekyll generates a static website from them for you.
