@@ -127,7 +127,7 @@ Total deployment time can range anywhere between 5-8 hours. Majority of the time
 
 PWC sandbox can use the default docker image as follows.
 ```bash
-docker pull franela/dind
+sudo docker pull franela/dind
 ```
 
 Or optionally, a customized docker image can be provided instead. An example to build FCC sandbox image is given.
