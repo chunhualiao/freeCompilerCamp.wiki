@@ -5,9 +5,12 @@ FreeCompilerCamp (FreeCC) is composed of two parts,
 * the Play-With-Compiler (PWC) server that contains the sandbox for users. 
 
 The main website is hosted by ```Jekyll``` on the port 4000. Optionally, You could use ```Apache/Nginx``` to forward the corresponding request on the port 80 to 4000 if the main website and PWC are not deploy on the same server. For example, forward ```classroom.mydomain.com``` to ```classroom.mydomain.com:4000``` for user's convenience. 
+* Apache and Nginx are two popular open source web servers
+* Jekyll is a simple, extendable, static site generator. It accepts input text written in your favorite markup language and generate a corresponding static website. 
 
 The PWC server is hosted by ```haproxy```, which is functionally similar with ```Nginx``` and also listens to the port 80. It cannot run simultaneously with ```Apache/Nginx``` because one port can be only listened by one program.
 It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We only need to run ```pwd``` to work with the main website. Then it won't conflict with http server.
+* HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 ## Prerequisite
 
