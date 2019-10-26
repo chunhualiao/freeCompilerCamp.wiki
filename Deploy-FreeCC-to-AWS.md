@@ -30,6 +30,9 @@ You can run the following command to check if the required modules are loaded
 lsmod | grep overlay
 lsmod | grep xt_ipvs
 ```
+
+You can add two lines into /etc/modules-load.d/modules.conf to automatically load the modules at boot time
+
 2. Clone FCC repository
 
 ```bash
