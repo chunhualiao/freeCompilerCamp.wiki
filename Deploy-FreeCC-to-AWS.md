@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 FreeCompilerCamp (FreeCC) is composed of two parts, 
 * the main website that contains the tutorials and 
@@ -12,7 +12,7 @@ The PWC server is hosted by ```haproxy```, which is functionally similar with ``
 It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We only need to run ```pwd``` to work with the main website. Then it won't conflict with http server.
 * HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
-## Prerequisite
+# Prerequisite
 
 OS: Ubuntu 18.04
 
@@ -56,8 +56,8 @@ sudo apt-get update
 sudo apt install go-dep golang-go docker-compose
 ```
 
+install nginx or apache, not both
 ```bash
-# install nginx or apache, not both
 sudo apt install apache2
 ```
 Please follow the official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
@@ -72,7 +72,7 @@ sudo usermod -aG docker user1
 
 And then logout and login the user once. This is needed to make sure the user is added to the group.
 
-## Play-With-Compiler Deployment
+# Play-With-Compiler Deployment
 
 Total deployment time can range anywhere between 5-8 hours. Majority of the time will be spent in building the docker files. Rest of the time is spent in making sure of all prerequisites and other deployment steps.
 
@@ -142,7 +142,7 @@ docker run -d \
 ```
 In the code above, -e EXPIRY=1h is used to specify the expiration time for each terminal, we changed it from the default 4h to 2h.
 
-## Main Website Deployment
+# Main Website Deployment
 
 1. Setup domain
 
@@ -162,12 +162,12 @@ cd ~/freeCompilerCamp/compiler-classroom
 docker-compose up
 ```
 
-## Setup Nginx
+# Setup Nginx
 
 Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FCC.
 https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FCC-Domain
 
-## Reference
+# Reference
 
 [Official guide of PWD deployment](https://github.com/play-with-docker/play-with-docker/blob/master/README.md)
 
