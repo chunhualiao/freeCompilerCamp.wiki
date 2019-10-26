@@ -102,7 +102,12 @@ apache2.service - LSB: Apache2 web server
    Active: active (running) 
 ```
 
-Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for PWC.
+Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Your machine instance does not open these ports by default. Follow instructions at: https://aws.amazon.com/premiumsupport/knowledge-center/connect-http-https-ec2/
+
+Prepare proper domains for FCC. For example,
+*  ```mydomain.com``` for the main website and 
+* ```lab.mydomain.com``` for PWC.
+Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
 ## Configure user and group
 
