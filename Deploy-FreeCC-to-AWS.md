@@ -62,6 +62,8 @@ sudo add-apt-repository    "deb [arch=amd64] https://download.docker.com/linux/u
    $(lsb_release -cs) \
    stable"
 
+sudo apt-get update
+
 # Install docker 
  sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
@@ -75,7 +77,6 @@ The help info. of docker should show up.
 ## Install Goland and Others
 
 ```bash
-sudo apt-get update
 sudo apt install go-dep golang-go docker-compose
 ```
 
