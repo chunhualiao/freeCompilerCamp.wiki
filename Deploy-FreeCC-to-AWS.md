@@ -32,6 +32,10 @@ lsmod | grep xt_ipvs
 ```
 
 You can add two lines into /etc/modules-load.d/modules.conf to automatically load the modules at boot time
+```
+overlay
+xt_ipvs
+```
 
 2. Clone FCC repository
 
