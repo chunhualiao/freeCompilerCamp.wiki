@@ -16,7 +16,7 @@ It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We o
 
 OS: Ubuntu 18.04
 
-1. Enable kernel modules:
+## Enable kernel modules:
 
 ```bash
 sudo modprobe overlay
@@ -37,7 +37,7 @@ overlay
 xt_ipvs
 ```
 
-2. Clone FCC repository
+## Clone FCC repository
 
 ```bash
 # download the source code to proper folder.
@@ -46,15 +46,19 @@ cd ~
 git clone https://github.com/chunhualiao/freeCompilerCamp.git
 ```
 
-3. Install required packages
+## Install Docker
 
 Follow the official guide to install docker.
 https://docs.docker.com/install/linux/docker-ce/ubuntu/
+
+## Install Goland and Others
 
 ```bash
 sudo apt-get update
 sudo apt install go-dep golang-go docker-compose
 ```
+
+## Install a web server
 
 install nginx or apache, not both
 ```bash
@@ -63,6 +67,8 @@ sudo apt install apache2
 Please follow the official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
 
 Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for PWC.
+
+## Configure user and group
 
 Add current user, such as ```user1``` to ```docker``` group.
 
