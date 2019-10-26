@@ -1,6 +1,8 @@
 ## Introduction
 
-FreeCompilerCamp (FreeCC) is composed of two parts, the main website that contains the tutorials and the Play-With-Compiler (PWC) server that contains the sandbox for users. 
+FreeCompilerCamp (FreeCC) is composed of two parts, 
+* the main website that contains the tutorials and 
+* the Play-With-Compiler (PWC) server that contains the sandbox for users. 
 
 The main website is hosted by ```Jekyll``` on the port 4000. Optionally, You could use ```Apache/Nginx``` to forward the corresponding request on the port 80 to 4000 if the main website and PWC are not deploy on the same server. For example, forward ```classroom.mydomain.com``` to ```classroom.mydomain.com:4000``` for user's convenience. 
 
