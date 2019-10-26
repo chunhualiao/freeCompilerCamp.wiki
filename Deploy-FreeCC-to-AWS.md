@@ -82,11 +82,25 @@ sudo apt install go-dep golang-go docker-compose
 
 ## Install a web server
 
-install nginx or apache, not both
+install nginx or apache, not both. We use apace as an example:
 ```bash
 sudo apt install apache2
 ```
 Please follow the official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
+
+Test your apache installation
+```
+sudo systemctl status apache2
+```
+It should show that apache2 service is active on your machine.
+
+```
+apache2.service - LSB: Apache2 web server
+   Loaded: loaded (/etc/init.d/apache2; bad; vendor preset: enabled)
+  Drop-In: /lib/systemd/system/apache2.service.d
+           └─apache2-systemd.conf
+   Active: active (running) 
+```
 
 Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Prepare proper domains for FCC. For example, ```mydomain.com``` for the main website and ```lab.mydomain.com``` for PWC.
 
