@@ -20,6 +20,8 @@ sudo modprobe overlay
 sudo modprobe xt_ipvs
 ```
 
+Overlay filesystem allows one, usually read-write, directory tree to be overlaid onto another, read-only directory tree. All modifications go to the upper, writable layer.
+
 2. Clone FCC repository
 
 ```bash
