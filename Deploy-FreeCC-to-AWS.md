@@ -13,9 +13,12 @@ It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We o
 * HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 # Prerequisite
-Start an instance on AWS
-* OS: Ubuntu 18.04
-* t2.xlarge // more cpus/memory, better, if you can afford it
+
+## An Instance on AWS
+With the following configuration
+* OS: Ubuntu 18.04  
+* t2.xlarge, more cpus/memory, better, if you can afford it
+* 20 GB SSD, more is better
 * Network Security group: open ssh (22), http (80), https(443) and two more Custom TCP ports 5010, 5020 for inbound traffic
 
 Read more about how to configure the network security group and assign your instance's network settings to use it:
