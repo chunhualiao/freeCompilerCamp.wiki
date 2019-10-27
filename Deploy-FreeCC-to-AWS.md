@@ -143,8 +143,17 @@ PWC sandbox can use the default docker image as follows.
 sudo docker pull franela/dind
 ```
 
-Or optionally, a customized docker image can be provided instead. An example to build FreeCC sandbox image is given.
-Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). First two are used for environment preparation. The third one is to customize the sandbox.
+franela/dind is a docker image named Play-With-Docker, gives you the experience of having a free Alpine Linux Virtual Machine in the cloud where you can build and run Docker containers and even create clusters with Docker features like Swarm Mode. Under the hood DIND or Docker-in-Docker is used to give the effect of multiple VMs/PCs. To know more, you can read
+* https://hub.docker.com/r/franela/dind/
+
+Or optionally, a customized docker image can be provided instead. 
+
+An example to build FreeCC sandbox image is given.
+Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: 
+* [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), 
+* [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and 
+* [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). 
+First two are used for environment preparation. The third one is to customize the sandbox.
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
 ```bash
