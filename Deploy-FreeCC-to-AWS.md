@@ -45,7 +45,7 @@ overlay
 xt_ipvs
 ```
 
-## Clone FCC repository
+## Clone FreeCC repository
 
 ```bash
 # download the source code to proper folder.
@@ -112,7 +112,7 @@ apache2.service - LSB: Apache2 web server
 
 You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
 
-Prepare proper domains for FCC. For example,
+Prepare proper domains for FreeCC. For example,
 *  ```mydomain.com``` for the main website and 
 * ```lab.mydomain.com``` for PWC.
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
@@ -138,7 +138,7 @@ PWC sandbox can use the default docker image as follows.
 sudo docker pull franela/dind
 ```
 
-Or optionally, a customized docker image can be provided instead. An example to build FCC sandbox image is given.
+Or optionally, a customized docker image can be provided instead. An example to build FreeCC sandbox image is given.
 Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). First two are used for environment preparation. The third one is to customize the sandbox.
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
@@ -219,8 +219,8 @@ docker-compose up
 
 # Setup Nginx
 
-Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FCC.
-https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FCC-Domain
+Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FreeCC.
+https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FreeCC-Domain
 
 # Reference
 
