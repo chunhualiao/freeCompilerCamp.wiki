@@ -124,7 +124,7 @@ We use GoDaddy and here is some more info.
 
 ## Configure user and group
 
-Add current user, such as ```user1``` to ```docker``` group.
+Add your current user account in Ubuntu, such as ```user1``` to ```docker``` group.
 
 ```bash
 sudo usermod -aG docker user1 
