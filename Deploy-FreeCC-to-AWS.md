@@ -187,7 +187,7 @@ dep ensure
 cd $HOME/freeCompilerCamp/play-with-compilers
 docker-compose up
 ```
-The last step will fail but that's file. It is only used to generate ```l2``` docker container, which is required by next step.
+The last step will fail but that's fine. It is only used to generate the ```l2``` docker container, which is required by next step.
 Remove generated ```pwd```container.
 ```bash
 docker stop pwd
