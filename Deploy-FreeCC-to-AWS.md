@@ -16,9 +16,9 @@ It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We o
 Start an instance on AWS
 * OS: Ubuntu 18.04
 * t2.xlarge // more cpus/memory, better, if you can afford it
-* Network Security group: open ssh, http, 443, 5010, 5020 custom tcp ports for inbound traffic
+* Network Security group: open ssh (22), http (80), https(443) and two more Custom TCP ports 5010, 5020 for inbound traffic
 
-Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Your machine instance does not open these ports by default. Read more about how to do it at:
+Read more about how to configure the network security group and assign your instance's network settings to use it:
 * https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html
 
 ## Enable kernel modules:
