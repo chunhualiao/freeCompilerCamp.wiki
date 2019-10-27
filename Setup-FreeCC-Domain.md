@@ -12,7 +12,7 @@ Keep the rest sections as default values. Save and wait for one hour or more unt
 
 ## Setup the server to process the FreeCC domain.
 
-The server may only open a few specific ports due to security concerns. Other than common ports 80 and 443, we may need at least two more ports ```<pt1>``` and ```<pt2>```, corresponding to the main website and PWC sandbox server.
+The server may only open a few specific ports due to security concerns. Other than common ports http(80) and https (443), we may need at least two more ports ```<pt1>``` and ```<pt2>```, corresponding to the main website and PWC sandbox server.
 
 The sandbox, PWC server that uses port 3000, runs in the docker container. When a regular request from port 80 to sandbox is coming, we need first forward that request to the unique port ```<pt1>``` and then pass to the docker port 3000.
 To do this, add the following code to Apache configuration, which is located at ```/etc/apache2/sites-available/000-default.conf```.
