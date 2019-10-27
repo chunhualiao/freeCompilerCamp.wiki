@@ -153,6 +153,7 @@ Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile:
 * [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), 
 * [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and 
 * [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). 
+
 First two are used for environment preparation. The third one is to customize the sandbox.
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
