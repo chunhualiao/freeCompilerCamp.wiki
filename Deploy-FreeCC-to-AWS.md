@@ -86,7 +86,7 @@ install nginx or apache, not both. We use apace as an example:
 ```bash
 sudo apt install apache2
 ```
-Please follow the official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
+If you want to know more, you can consult official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
 
 Test your apache installation
 ```
