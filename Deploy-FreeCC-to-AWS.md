@@ -110,6 +110,8 @@ apache2.service - LSB: Apache2 web server
    Active: active (running) 
 ```
 
+You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
+
 Prepare proper domains for FCC. For example,
 *  ```mydomain.com``` for the main website and 
 * ```lab.mydomain.com``` for PWC.
