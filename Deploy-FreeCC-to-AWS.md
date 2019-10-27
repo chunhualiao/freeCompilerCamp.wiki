@@ -112,10 +112,15 @@ apache2.service - LSB: Apache2 web server
 
 You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
 
-Prepare proper domains for FreeCC. For example,
+## Prepare proper domains 
+
+For example,
 *  ```mydomain.com``` for the main website and 
 * ```lab.mydomain.com``` for PWC.
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
+
+We use GoDaddy and here is some more info.
+* https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FreeCC-Domain
 
 ## Configure user and group
 
