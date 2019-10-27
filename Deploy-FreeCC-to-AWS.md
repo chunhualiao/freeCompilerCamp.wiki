@@ -13,8 +13,13 @@ It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We o
 * HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 # Prerequisite
+Start an instance on AWS
+* OS: Ubuntu 18.04
+* t2.xlarge // more cpus/memory, better, if you can afford it
+* Network Security group: open ssh, http, 443, 5010, 5020 custom tcp ports for inbound traffic
 
-OS: Ubuntu 18.04
+Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Your machine instance does not open these ports by default. Read more about how to do it at:
+* https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html
 
 ## Enable kernel modules:
 
@@ -101,8 +106,6 @@ apache2.service - LSB: Apache2 web server
            └─apache2-systemd.conf
    Active: active (running) 
 ```
-
-Open 80, 443 and two more ports for FCC, such as 5010 and 5020 in the AWS settings. Your machine instance does not open these ports by default. Follow instructions at: https://aws.amazon.com/premiumsupport/knowledge-center/connect-http-https-ec2/
 
 Prepare proper domains for FCC. For example,
 *  ```mydomain.com``` for the main website and 
