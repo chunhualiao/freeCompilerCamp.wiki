@@ -8,7 +8,7 @@ The classroom website is hosted by a ```Jekyll``` container on the port 5020:400
 * Apache and Nginx are two popular open source web servers
 * Jekyll is a simple, extendable, static site generator. It accepts input text written in your favorite markup language and generate a corresponding static website. 
 
-The PWC server is hosted by a ```haproxy``` container on port 5010:3000 (external port:internal port). It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We only need to run ```pwd``` to work with the main website. Then it won't conflict with http server.
+The PWC server is hosted by a composite container on port 5010:3000 (external port:internal port). It's composed of three docker images ```haproxy```, ```pwd``` and ```l2```. We only need to run ```pwd``` to work with the main website. Then it won't conflict with our native apache http server.
 * HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 # Prerequisite
