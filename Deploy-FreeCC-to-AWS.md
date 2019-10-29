@@ -272,6 +272,11 @@ d0f1a300ebe8        jekyll/jekyll:3                   "/usr/jekyll/bin/ent…"  
 ```
 As you can see, the Jekyll web server is running and listening to port 5020. 
 
+You can use the following command to restart the Jekyll server
+```
+docker-compose restart
+```
+
 # Setup Domain Names
 
 Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FreeCC.
