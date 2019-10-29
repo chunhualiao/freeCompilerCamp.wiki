@@ -120,8 +120,9 @@ You can also open a web browser and access your AWS instance's public IP. It sho
 ## Prepare proper domains 
 
 For example,
-*  ```mydomain.com``` for the main website and 
-* ```lab.mydomain.com``` for PWC.
+*  ```mydomain.com``` for the main entry and 
+* ```classroom.mydomain.com``` for class room using text tutorials.
+* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers. 
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
 We use GoDaddy and here is some more info.
