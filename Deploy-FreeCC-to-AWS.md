@@ -122,7 +122,7 @@ You can also open a web browser and access your AWS instance's public IP. It sho
 For example,
 *  ```mydomain.com``` for the main entry and 
 * ```classroom.mydomain.com``` for class room using text tutorials.
-* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers. 
+* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
 We use GoDaddy and here is some more info.
@@ -173,13 +173,13 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela
 
 Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
-2. Setup domain
+2. Setup playground domain or IP:port address
 
 Goto the play-with-compiler directory (```cd ~/freeCompilerCamp/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
 ```go
 flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
 ```
-Change ```localhost``` to ```lab.mydomain.com``` mentioned above.
+Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above.  
 
 3. Create ```l2``` container
 
