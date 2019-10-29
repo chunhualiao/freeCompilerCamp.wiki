@@ -1,10 +1,10 @@
 # Introduction
 
-FreeCompilerCamp (FreeCC) is composed of two parts,  
-* the compiler class room web server that contains the text tutorials and 
+FreeCompilerCamp (FreeCC) is composed of two parts,  both are dockerized:
+* the compiler classroom web server that contains the text tutorials and 
 * the Play-With-Compiler (PWC) server that contains the sandbox for users. 
 
-The class room website is hosted by a ```Jekyll``` container on the port 5020:4000 (external port: internal port) 
+The classroom website is hosted by a ```Jekyll``` container on the port 5020:4000 (external port: internal port) 
 * Apache and Nginx are two popular open source web servers
 * Jekyll is a simple, extendable, static site generator. It accepts input text written in your favorite markup language and generate a corresponding static website. 
 
