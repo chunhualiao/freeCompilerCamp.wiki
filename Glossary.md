@@ -14,3 +14,6 @@ Docker Swarm is a clustering and scheduling tool for Docker containers.
 * Clustering is an important feature for container technology, because it creates a cooperative group of systems that can provide redundancy, enabling Docker Swarm failover if one or more nodes experience an outage. 
 * A Docker Swarm cluster also provides administrators and developers with the ability to add or subtract container iterations as computing demands change.
 * Swarm mode integrates the orchestration capabilities of Docker Swarm into Docker Engine 1.12 and newer releases.
+** Swarm mode is disabled by default. 
+** you can either create or join a swarm: Run ```docker swarm init``` to create a single-node swarm on the current node.
+* more info. https://docs.docker.com/engine/swarm/swarm-mode/
