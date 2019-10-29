@@ -221,6 +221,13 @@ In the code above, -e EXPIRY=1h is used to specify the expiration time for each 
 To test the server, you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
 * Click "Start"  to start intances
 
+If you want to stop or restart the PWD server, you can use one of the following command lines
+```
+docker stop pwd
+docker restart pwd
+```
+
+
 # Main Website Deployment
 
 1. Setup domain
