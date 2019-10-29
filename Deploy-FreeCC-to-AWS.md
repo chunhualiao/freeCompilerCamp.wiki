@@ -119,10 +119,12 @@ You can also open a web browser and access your AWS instance's public IP. It sho
 
 ## Prepare proper domains 
 
+While you can use IP address to access your server, it is more convenient for users if you register your domain. 
+
 For example,
-*  ```mydomain.com``` for the main entry and 
-* ```classroom.mydomain.com``` for class room using text tutorials.
-* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  
+*  ```mydomain.com``` for the main entry, the port 80 is forwarded to classroom.mydomain.com
+* ```classroom.mydomain.com``` for class room using text tutorials. It is forwarded to IP:5020 OR mydomain.com:5020
+* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  It is forwarded to IP:5010 OR mydomain.com:5010
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
 We use GoDaddy and here is some more info.
