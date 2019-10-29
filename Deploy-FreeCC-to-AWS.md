@@ -249,6 +249,10 @@ Check the line starting with ```pwdurl:```. The domain for the PWC server should
 ```
 pwdurl: http://lab.mydomain.com
 ```
+Or using IP:port format instead
+```
+pwdurl: http://IP:5010
+```
 
 2. Start the compiler classroom server
 
