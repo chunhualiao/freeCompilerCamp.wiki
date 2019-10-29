@@ -199,7 +199,7 @@ docker stop pwd
 docker rm pwd
 ```
 
-4. Start the server
+4. Start the PWC server
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
@@ -233,7 +233,9 @@ Check the line starting with ```pwdurl:```. The domain for the PWC server should
 pwdurl: http://lab.mydomain.com
 ```
 
-2. Start server
+2. Start the compiler classroom server
+
+This server uses Jekyll to convert tutorials written in Markdown format to static webpages. It is designed to be accessible via the port 5020.  
 
 ```bash
 cd ~/freeCompilerCamp/compiler-classroom 
