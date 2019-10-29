@@ -239,6 +239,7 @@ pwdurl: http://lab.mydomain.com
 cd ~/freeCompilerCamp/compiler-classroom 
 docker-compose up
 ```
+Test the main site: access http://IP:5020  or domain:5020
 
 # Setup Nginx
 
