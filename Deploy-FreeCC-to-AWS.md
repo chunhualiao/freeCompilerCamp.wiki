@@ -244,7 +244,7 @@ docker-compose up
 ```
 Test the main site: access http://IP:5020  or domain:5020
 
-# Setup Connection between the Main and PWC Sites
+# Setup Domain Names
 
 Check the following wiki page to configure domains and Nginx to forward requests on port 80 to proper ports for FreeCC.
 https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FreeCC-Domain
