@@ -217,6 +217,9 @@ docker run -d \
 ```
 In the code above, -e EXPIRY=1h is used to specify the expiration time for each terminal, we changed it from the default 4h to 2h.
 
+To test the server, you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
+* Click "Start"  to start intances
+
 # Main Website Deployment
 
 1. Setup domain
