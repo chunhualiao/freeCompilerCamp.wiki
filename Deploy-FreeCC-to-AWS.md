@@ -238,7 +238,7 @@ docker restart pwd
 ```
 
 
-# Main Website Deployment
+# Classroom Website Deployment
 
 1. Setup domain
 
@@ -246,6 +246,11 @@ Check the configuration file ```compiler-classroom\_config.yml and go to the lin
 ```
 url: "http://mydomain.com"
 ```
+Or using IP:port format instead
+```
+url: http://IP:5020
+```
+
 Check the line starting with ```pwdurl:```. The domain for the PWC server should be added.
 ```
 pwdurl: http://lab.mydomain.com
