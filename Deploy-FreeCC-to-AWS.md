@@ -101,13 +101,18 @@ Test your apache installation
 sudo systemctl status apache2
 ```
 It should show that apache2 service is active on your machine.
-
 ```
 apache2.service - LSB: Apache2 web server
    Loaded: loaded (/etc/init.d/apache2; bad; vendor preset: enabled)
   Drop-In: /lib/systemd/system/apache2.service.d
            └─apache2-systemd.conf
    Active: active (running) 
+```
+
+If not running, you can start the web service manually
+
+```
+sudo systemctl start apache2
 ```
 
 You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
