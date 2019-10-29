@@ -260,9 +260,17 @@ This server uses Jekyll to convert tutorials written in Markdown format to stati
 
 ```bash
 cd ~/freeCompilerCamp/compiler-classroom 
-docker-compose up
+docker-compose up -d
 ```
 Test the main site: access http://IP:5020  or domain:5020
+
+Or you can check the container running the website, on the AWS machine
+```
+docker container ls
+CONTAINER ID        IMAGE                             COMMAND                  CREATED             STATUS              PORTS                                           NAMES
+d0f1a300ebe8        jekyll/jekyll:3                   "/usr/jekyll/bin/ent…"   42 minutes ago      Up About a minute   35729/tcp, 0.0.0.0:5020->4000/tcp               compilerclassroom_jekyll_1
+```
+As you can see, the Jekyll web server is running and listening to port 5020. 
 
 # Setup Domain Names
 
