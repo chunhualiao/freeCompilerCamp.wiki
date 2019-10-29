@@ -221,6 +221,15 @@ In the code above, -e EXPIRY=1h is used to specify the expiration time for each 
 To test the server, you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
 * Click "Start"  to start intances
 
+You can also check on the AWS server:
+```
+ docker container ls
+CONTAINER ID        IMAGE                             COMMAND                  CREATED             STATUS              PORTS                                           NAMES
+251ad71e390c        franela/dind                      "dockerd-entrypoint.…"   About an hour ago   Up About an hour    2375-2376/tcp                                   bmrruik7_bmrruls7n35g00eq19v0
+ec33da70f950        franela/play-with-docker:latest   "./play-with-docker …"   About an hour ago   Up 5 seconds        0.0.0.0:5010->3000/tcp, 0.0.0.0:443->3001/tcp   pwd
+```
+As you can see, the PWD container is running and listening at port 5010. 
+
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```
 docker stop pwd
