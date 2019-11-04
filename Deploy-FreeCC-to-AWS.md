@@ -1,6 +1,6 @@
 # Introduction
 
-Before you get started, you may want to quickly review the important concepts involved in deploying this system since many different technologies are invovled. It can be very confusing to beginners. 
+Before you get started, you may want to quickly review the important concepts involved in deploying this system since many different technologies are invovled. All the technical jargons can be very confusing to beginners. 
 * [Glossary](https://github.com/chunhualiao/freeCompilerCamp/wiki/Glossary)
 
 FreeCompilerCamp (FreeCC) is composed of two parts,  both are dockerized:
@@ -141,6 +141,8 @@ Add your current user account in Ubuntu, such as ```user1``` to ```docker``` gro
 ```bash
 sudo usermod -aG docker user1 
 ```
+
+The user1 account is added into to the docker group to run the Docker commands without sudo .
 
 And then logout and login the user once. This is needed to make sure the user is added to the group.
 
