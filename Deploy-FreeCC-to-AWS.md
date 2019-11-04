@@ -84,6 +84,11 @@ docker
 ```
 The help info. of docker should show up.
 
+We create a Docker swarm because this is needed by PWD:
+```
+docker swarm init
+```
+
 ## Install Goland and Others
 
 Install golang-go and go-dep because we need it later for the Play With Docker dependencies. Also Install docker-compose because we need it later to start Play With Docker. 
