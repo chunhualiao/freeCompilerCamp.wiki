@@ -1,5 +1,8 @@
 # Introduction
 
+Before you get started, you may want to quickly review the important concepts involved in deploying this system since many different technologies are invovled. It can be very confusing to beginners. 
+* [Glossary](https://github.com/chunhualiao/freeCompilerCamp/wiki/Glossary)
+
 FreeCompilerCamp (FreeCC) is composed of two parts,  both are dockerized:
 * the compiler classroom web server that contains the text tutorials and 
 * the Play-With-Compiler (PWC) server that contains the sandbox for users. 
@@ -82,6 +85,8 @@ docker
 The help info. of docker should show up.
 
 ## Install Goland and Others
+
+Install golang-go and go-dep because we need it later for the Play With Docker dependencies. Also Install docker-compose because we need it later to start Play With Docker. 
 
 ```bash
 sudo apt install go-dep golang-go docker-compose
