@@ -141,13 +141,13 @@ We use GoDaddy and here is some more info.
 
 ## Configure user and group
 
-Add your current user account in Ubuntu, such as ```user1``` to ```docker``` group.
+Add your current user account in Ubuntu to ```docker``` group.
 
 ```bash
-sudo usermod -aG docker user1 
+sudo usermod -aG docker $USER
 ```
 
-The user1 account is added into to the docker group to run the Docker commands without sudo .
+The current account is added into to the docker group to run the Docker commands without sudo .
 
 And then logout and login the user once. This is needed to make sure the user is added to the group.
 
