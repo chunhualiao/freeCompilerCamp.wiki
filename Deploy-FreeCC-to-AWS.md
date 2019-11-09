@@ -55,15 +55,6 @@ overlay
 xt_ipvs
 ```
 
-## Clone FreeCC repository
-
-```bash
-# download the source code to proper folder.
-# here we use user home folder as example
-cd ~
-git clone https://github.com/chunhualiao/freeCompilerCamp.git
-```
-
 ## Install Docker
 
 Follow the official guide to install docker.
@@ -139,7 +130,17 @@ Here is some more info.
 
 Total deployment time can range anywhere between 5-8 hours. Majority of the time will be spent in building the docker files. Rest of the time is spent in making sure of all prerequisites and other deployment steps.
 
-1. Prepare Docker image
+## Clone FreeCC repository
+
+```bash
+# download the source code to proper folder.
+# here we use user home folder as example
+cd ~
+git clone https://github.com/chunhualiao/freeCompilerCamp.git
+```
+
+
+## Prepare Docker image
 
 There are two options: using the default docker image, or using a customized one. 
 
@@ -176,7 +177,7 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela
 
 Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
-2. Setup playground domain or IP:port address
+## Setup playground domain or IP:port address
 
 Goto the play-with-compiler directory (```cd ~/freeCompilerCamp/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
 ```go
@@ -184,7 +185,7 @@ flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to u
 ```
 Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above.  
 
-3. Create ```l2``` container
+## Create ```l2``` container
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
@@ -206,7 +207,7 @@ docker stop pwd
 docker rm pwd
 ```
 
-4. Start the PWC server
+## Start the PWC server
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
@@ -224,7 +225,9 @@ docker run -d \
 ```
 In the code above, -e EXPIRY=1h is used to specify the expiration time for each terminal, we changed it from the default 4h to 2h.
 
-To test the server, you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
+## To test the server
+
+you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
 * Click "Start"  to start intances
 
 You can also check on the AWS server:
@@ -241,7 +244,6 @@ If you want to stop or restart the PWD server, you can use one of the following 
 docker stop pwd
 docker restart pwd
 ```
-
 
 # Classroom Website Deployment
 
