@@ -1,6 +1,7 @@
 Just to record the initial customization of PWD to make PWC work, by Anjia Wang
 The revision of PWD is based on  git rev-list -n 1 --before="2019-05-31 00:00" master
 * which is commit cf25f7592a37a1030120e6695534cd58e0dcf4e9 of https://github.com/play-with-docker/play-with-docker
+* the major fix is described in https://github.com/play-with-docker/play-with-docker.github.io/issues/182
 
 ```
 cat ~/diff.pwd.pwc.txt
