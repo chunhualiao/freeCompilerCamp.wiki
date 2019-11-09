@@ -4,7 +4,7 @@ The official installation doc is very limited. Here is the sequence which works 
 
 Ubuntu 18.04 LTS 
 
-# Install docker and docker compose
+# Install docker and related things
 
 ```
 # Prepare apt repo for docker
