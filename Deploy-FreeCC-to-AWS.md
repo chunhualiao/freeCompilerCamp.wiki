@@ -110,6 +110,11 @@ Install golang-go and go-dep because we need it later for the Play With Docker d
 
 ```bash
 sudo apt install go-dep golang-go docker-compose
+
+# Prepare golang path and environment
+mkdir ~/.go
+export GOPATH=$HOME/.go
+
 ```
 
 ## Install a web server
@@ -204,9 +209,6 @@ Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above
 3. Create ```l2``` container
 
 ```bash
-# Prepare golang path and environment
-mkdir ~/.go
-export GOPATH=$HOME/.go
 cd ~/freeCompilerCamp/play-with-compilers
 
 # Download dependencies of the go project used to program PWD
