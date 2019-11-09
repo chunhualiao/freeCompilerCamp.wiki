@@ -89,6 +89,18 @@ We create a Docker swarm because this is needed by PWD:
 sudo docker swarm init
 ```
 
+## Configure user and group
+
+Add your current user account in Ubuntu to ```docker``` group.
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+The current account is added into to the docker group to run the Docker commands without sudo .
+
+And then logout and login the user once. This is needed to make sure the user is added to the group.
+
 ## Install Goland and Others
 
 Install golang-go and go-dep because we need it later for the Play With Docker dependencies. Also Install docker-compose because we need it later to start Play With Docker. 
@@ -136,20 +148,8 @@ For example,
 * ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  It is forwarded to IP:5010 OR mydomain.com:5010
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
-We use GoDaddy and here is some more info.
+Here is some more info.
 * https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FreeCC-Domain
-
-## Configure user and group
-
-Add your current user account in Ubuntu to ```docker``` group.
-
-```bash
-sudo usermod -aG docker $USER
-```
-
-The current account is added into to the docker group to run the Docker commands without sudo .
-
-And then logout and login the user once. This is needed to make sure the user is added to the group.
 
 # Play-With-Compiler Deployment
 
