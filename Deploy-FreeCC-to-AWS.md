@@ -155,7 +155,11 @@ Here is some more info.
 
 Total deployment time can range anywhere between 5-8 hours. Majority of the time will be spent in building the docker files. Rest of the time is spent in making sure of all prerequisites and other deployment steps.
 
-1. Customization of Docker
+1. Prepare Docker image
+
+There are two options: using the default docker image, or using a customized one. 
+
+Let's see how to use the default one first:
 
 PWC sandbox can use the default docker image as follows.
 ```bash
@@ -165,7 +169,7 @@ sudo docker pull franela/dind
 franela/dind is a docker image named Play-With-Docker, gives you the experience of having a free Alpine Linux Virtual Machine in the cloud where you can build and run Docker containers and even create clusters with Docker features like Swarm Mode. Under the hood DIND or Docker-in-Docker is used to give the effect of multiple VMs/PCs. To know more, you can read
 * https://hub.docker.com/r/franela/dind/
 
-Or optionally, a customized docker image can be provided instead. 
+Or alternatively, a customized docker image can be provided instead. 
 
 An example to build FreeCC sandbox image is given.
 Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: 
