@@ -70,11 +70,12 @@ git clone https://github.com/franela/play-with-docker
 
 # Prepare software dependencies
 
+We need to download dependencies for go programs used by PWD
+
 ```
 cd play-with-docker/  
 
-# Download dependencies for go programs used by PWD
-# "./..." means start in the current directory ("./") and find all packages below that directory ("..."):
+# "./..." means start in the current directory ("./") and find all packages below that directory ("...")
 go get -v -d -t ./...  
 
 # Must go to this path first for remaining commands
