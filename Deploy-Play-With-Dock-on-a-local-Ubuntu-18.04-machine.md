@@ -120,3 +120,9 @@ c5941c74ce9a        haproxy             "/docker-entrypoint.…"   18 minutes ag
 # Test your installation: 
 * visit localhost in your browser: you should be able to see the welcome page and start the PWD from the browser
 * the default installation is accessible from local machine only.
+
+# Troubleshooting
+
+GOPATH variable is not set.  
+* you actually set it already (export GOPATH=$HOME/.go). But you may be running '''docker-compose up ''' after sudo, so the variable is lost. 
+* solution: export GOPATH after sudo, or run using your own account added into docker group
