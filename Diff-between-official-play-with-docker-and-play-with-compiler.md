@@ -3,6 +3,8 @@ The revision of PWD is based on  git rev-list -n 1 --before="2019-05-31 00:00" m
 * which is commit cf25f7592a37a1030120e6695534cd58e0dcf4e9 of https://github.com/play-with-docker/play-with-docker
 * the major fix is described in https://github.com/play-with-docker/play-with-docker.github.io/issues/182
   * Background info: https://en.wikipedia.org/wiki/Cross-origin_resource_sharing
+* another thing is that http is used instead of https when connecting the classroom website to PWD/PWC 
+  * pwdurl: http://localhost  // in _config.yml of the classroom website 
 ```
 cat ~/diff.pwd.pwc.txt
 Only in play-with-docker/: .git
