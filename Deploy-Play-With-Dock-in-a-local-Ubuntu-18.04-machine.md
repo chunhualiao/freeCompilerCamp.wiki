@@ -64,16 +64,16 @@ xt_ipvs
 
 # Download PWD source files
 
+```
 git clone https://github.com/franela/play-with-docker  
 
 cd play-with-docker/  
+```
 
 # Download dependencies for go programs used by PWD
-```
 # "./..." means start in the current directory ("./") and find all packages below that directory ("..."):
 go get -v -d -t ./...  
 ```
-
 
 # Must go to this path first for remaining commands
 cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
@@ -81,14 +81,17 @@ cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
 # install all dependencies for this Go project
 # the PWD container is managed by a Go program
 dep ensure
+```
 
-# run composed services in background 
+# Start the docker services
 
+```
+# run composed services in background
 docker-compose up -d 
 
 # to see what is currently running
 docker-compose ps 
-
+```
 </pre>
 
 To test your installation: 
