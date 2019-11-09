@@ -63,14 +63,18 @@ diff -r play-with-docker/dockerfiles/dind/.vimrc /home/liao/freeCompilerCamp/pla
 >     au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$")
 >         \| exe "normal! g'\"" | endif
 > endif
+
 Only in play-with-docker/dockerfiles/dind: Dockerfile
+Only in play-with-docker/dockerfiles/dind: Dockerfile.dind-ee
+
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: Dockerfile.base
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: Dockerfile.dind
-Only in play-with-docker/dockerfiles/dind: Dockerfile.dind-ee
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: Dockerfile.middle
+
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: docker-entrypoint.sh
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: dockerd-entrypoint.sh
 Only in /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind: modprobe.sh
+
 diff -r play-with-docker/dockerfiles/dind/motd /home/liao/freeCompilerCamp/play-with-compilers/dockerfiles/dind/motd
 7c7
 < # The PWD team.                                               #
@@ -89,4 +93,19 @@ diff -r play-with-docker/haproxy/haproxy.cfg /home/liao/freeCompilerCamp/play-wi
 >     http-response add-header Access-Control-Allow-Origin %[capture.req.hdr(0)] if { capture.req.hdr(0) -m found }
 >     http-request use-service lua.cors-response if METH_OPTIONS { req.hdr(origin) -m found }
 >     rspadd Access-Control-Allow-Credentials:\ true  if { capture.req.hdr(0) -m found }
+```
+
+the content of cors.lua
+
+```
+~/play-with-docker$ cat haproxy/cors.lua 
+
+core.register_service("cors-response", "http", function(applet)
+    applet:set_status(200)
+    applet:add_header("Content-Length", "0")
+    applet:add_header("Access-Control-Allow-Headers", "Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, X-Requested-With, Content-Type, Origin, User-Agent, If-Modified-Since, Cache-Control, Accept")
+    applet:add_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+    applet:start_response()
+end)
+
 ```
