@@ -19,7 +19,7 @@ The PWC server is hosted by a composite container on port 5010:3000 (external po
 * ```l2```: after login, the users will see this web interface to start and manage sessions, and to show a terminal
 * ```pwd```: the actual docker-in-docker terminal container 
 
-We only need to run ```pwd``` to work with our main website. Then it won't conflict with our native apache http server.
+We only need to run ```l2```+ ```pwd``` to work with our main website. Then it won't conflict with our native apache http server.
 * HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 # Prerequisite
