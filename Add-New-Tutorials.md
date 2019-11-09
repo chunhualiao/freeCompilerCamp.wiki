@@ -1,8 +1,10 @@
 Adding a tutorial involves two web pages.
-* One is the page (tutorial page) of a new tutorial written in Markdown.  
-* The other is the home page (landing page) written in plain HTML, in which you need to add a link to the page of the new tutorial.
+* One is a newly created tutorial page written in Markdown.  
+* The other is the landing page also written in Markdown, in which you need to add a link to the page of the new tutorial.
+  * For Clang/LLVM tutorials, the landing page is ./compiler-classroom/_posts/2019-11-06-clang-llvm-landing.markdown
+  * For ROSE tutorials, the landing page is ./compiler-classroom/_posts/2019-11-06-rose-landing.markdown
 
-After editing these two files, you can push the changes. The main website has a cron job to automatically update itself based on changes to this repo.
+After editing these two files, you can start a pull request. The main website has a cron job to automatically update itself based on changes to this repo's master branch.
 
 ### Tutorial Page
 Take the autoPar tutorial as an example.
@@ -42,28 +44,23 @@ Currently in the sandbox terminal, basic development tools have been installed, 
 
 To customize the sandbox, please check [Deploy FCC to AWS](https://github.com/chunhualiao/freeCompilerCamp/wiki/Deploy-FCC-to-AWS).
 
-## Landing Page
+## Landing Pages
 
-Check the landing page of main website. https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/index.html
+Again, we have two landing pages
+* One for Clang/LLVM tutorials: https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/_posts/2019-11-06-clang-llvm-landing.markdown
+* The other for ROSE tutorials: https://github.com/chunhualiao/freeCompilerCamp/blob/master/compiler-classroom/_posts/2019-11-06-rose-landing.markdown
 
-To add a new tutorial for a supported compiler like ROSE, go to the ROSE section and insert a link to your tutorial page. The targeted link is the file name mentioned above without date and extension. For example, the address to ```2019-07-01-rose-autopar.markdown``` is ```/rose-autopar```. A proper title should be provided as well.
+For example, to add a new tutorial for ROSE, go to the ROSE's landing page and insert a link to your tutorial page. The targeted link is the file name mentioned above without date and extension. For example, the address to ```2019-07-01-rose-autopar.markdown``` is ```/rose-autopar```. A proper title should be provided as well.
 
 The modified section is shown as follows.
-```html
-<h3>ROSE</h3>
-<ul>
-    <li><a href="/new-directive-rose">Adding new directive in OpenMP (ROSE) &raquo</a></li>
-    <li><a href="/rose-autopar">autoPar - Auto parallelization tool in ROSE &raquo</a></li>
-</ul>
+```markdown
+[Trying autoPar - Auto Parallelization Tool in ROSE](/rose-autopar)
+  * This is a tool which can automatically insert OpenMP pragmas into input serial C/C++ codes.
+
+[Fixing a Bug in OpenMP Implementation](/rose-fix-bug-in-omp)
+  * This tutorial is to show how to fix OpenMP implementation bugs in ROSE compiler.
 ```
 
-If a new class room is also needed. Then create a new section with tag ```h3``` and first and then insert the tutorial within the new section.
-```html
-<h3>New Classroom</h3>
-<ul>
-    <li><a href="/new-tutorial">A tutorial for new tool &raquo</a></li>
-</ul>
-```
 
 
 
