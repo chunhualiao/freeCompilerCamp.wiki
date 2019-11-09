@@ -2,7 +2,9 @@ A list of hands-on tutorials
 
 # Existing ROSE Tutorials in pdf format
 
-Convert existing LaTex tutorials into Markdown formats: https://github.com/rose-compiler/rose/tree/develop/docs/Rose/Tutorial
+Convert existing LaTex tutorials into Markdown formats: 
+* https://tex.stackexchange.com/questions/341899/latex-to-markdown-converter 
+https://github.com/rose-compiler/rose/tree/develop/docs/Rose/Tutorial
 
 http://rosecompiler.org/ROSE_Tutorial/ROSE-Tutorial.pdf
 
