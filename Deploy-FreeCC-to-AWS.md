@@ -269,7 +269,7 @@ sudo systemctl start apache2
 You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
 
 
-1. Setup domain
+## Setup domain
 
 Check the configuration file ```compiler-classroom\_config.yml and go to the line starting with ```url:```. The domain for the main website should be filled here.
 ```
@@ -289,7 +289,7 @@ Or using IP:port format instead
 pwdurl: http://IP:5010
 ```
 
-2. Start the compiler classroom server
+## Start the compiler classroom server
 
 This server uses Jekyll to convert tutorials written in Markdown format to static webpages. It is designed to be accessible via the port 5020.  
 
@@ -311,6 +311,9 @@ You can use the following command to restart the Jekyll server
 ```
 docker-compose restart
 ```
+
+## Testing
+Go to URL  IP:5020 in your browser. 
 
 # Reference
 
