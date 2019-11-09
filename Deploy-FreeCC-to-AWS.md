@@ -3,6 +3,9 @@
 Before you get started, you may want to quickly review the important concepts involved in deploying this system since many different technologies are invovled. All the technical jargons can be very confusing to beginners. 
 * [Glossary](https://github.com/chunhualiao/freeCompilerCamp/wiki/Glossary)
 
+Also, since FreeCC is a customization of the official Play-with-docker pakcage (PWD). You may want to gain some experiences of installating PWD on a local machine first before trying out FreeCC on a AWS instance
+* [Deploy Play-with-docker-on-Ubuntu](https://github.com/chunhualiao/freeCompilerCamp/wiki/Deploy-Play-With-Dock-on-a-local-Ubuntu-18.04-machine)
+
 FreeCompilerCamp (FreeCC) is composed of two parts,  both are dockerized:
 * the compiler classroom web server that contains the text tutorials and 
 * the Play-With-Compiler (PWC) server that contains the sandbox for users. 
