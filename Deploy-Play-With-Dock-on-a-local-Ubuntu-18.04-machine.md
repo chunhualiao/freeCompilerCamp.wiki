@@ -69,7 +69,7 @@ xt_ipvs
 ```
 git clone https://github.com/franela/play-with-docker  
 ```
-The instructions on this page were tested to work with the review at
+The instructions on this page were tested to work with the following revision: 
 ```
 commit 00e5a8f9b4a01f8c723f74b2637dde5796a87869 (HEAD -> master, origin/master, origin/HEAD)
 Author: Michael Irwin <mikesir87@gmail.com>
