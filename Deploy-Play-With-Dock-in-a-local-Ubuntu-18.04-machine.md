@@ -94,9 +94,17 @@ docker-compose up -d
 
 # to see what is currently running
 docker-compose ps 
+
+# You should see the following entries reported by docker ps
+# three services are bundled together by PWD: l2, pwd, and haproxy.
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
+bcf60cbf2477        golang              "/bin/sh -c 'ssh-key…"   18 minutes ago      Up 18 minutes       0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
+3f3bfe6f8738        golang              "/bin/sh -c 'ssh-key…"   18 minutes ago      Up 18 minutes                                                                          pwd
+c5941c74ce9a        haproxy             "/docker-entrypoint.…"   18 minutes ago      Up 18 minutes       0.0.0.0:80->8080/tcp                                               haproxy
+
 ```
 </pre>
 
-To test your installation: 
+# Test your installation: 
 * visit localhost in your browser: you should be able to see the welcome page and start the PWD from the browser
 * the default installation is accessible from local machine only.
