@@ -42,7 +42,7 @@ Sometimes you want to insert a figure into your tutorial. You need to
 
 Currently in the sandbox terminal, basic development tools have been installed, such as ```gcc```, ```rose```, ```llvm``` and ```vim```. If any other tool is required for your tutorials, you can either ask the visitors to install them as part of your tutorials. Or you can add them in the docker image.
 
-To customize the sandbox, please check [Deploy FCC to AWS](https://github.com/chunhualiao/freeCompilerCamp/wiki/Deploy-FCC-to-AWS).
+To customize the sandbox, please check [Deploy FreeCC to AWS](https://github.com/chunhualiao/freeCompilerCamp/wiki/Deploy-FreeCC-to-AWS).
 
 ## Landing Pages
 
