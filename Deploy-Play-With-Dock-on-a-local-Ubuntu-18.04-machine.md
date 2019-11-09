@@ -1,6 +1,6 @@
 The official installation doc is very limited. Here is the sequence which works for me:
 
-Warning: the default installation has security flaw, as documented by the first part of https://securityboulevard.com/2019/01/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host/ 
+Warning: this default installation has security flaw, as documented by the first part of https://securityboulevard.com/2019/01/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host/ 
 
 # Prerequisite 
 
