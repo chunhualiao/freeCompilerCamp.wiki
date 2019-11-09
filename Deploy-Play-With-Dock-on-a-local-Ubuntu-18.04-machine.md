@@ -127,5 +127,5 @@ c5941c74ce9a        haproxy             "/docker-entrypoint.…"   18 minutes ag
 # Troubleshooting
 
 GOPATH variable is not set.  
-* you actually set it already (export GOPATH=$HOME/.go). But you may be running '''docker-compose up ''' after sudo, so the variable is lost. 
+* you may actually set it already (export GOPATH=$HOME/.go). But you may be running '''docker-compose up ''' after sudo, so the variable is lost. 
 * solution: export GOPATH after sudo, or run using your own account added into docker group
