@@ -1,6 +1,7 @@
 The official installation doc is very limited. Here is the sequence which works for me:
 
 Warning: this default installation has a fatal security flaw (users can mount host device in RW mode from the terminal), using the instructions documented by the first part of https://securityboulevard.com/2019/01/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host/ 
+* As mentioned by the author of PWD, this is intentional.  '''The environment in play-with-docker.com has some extra security and scalability features which are not part of the open source project. If you want to know more about enterprise pricing..''' https://github.com/play-with-docker/play-with-docker/issues/366
 
 # Prerequisite 
 
