@@ -86,7 +86,7 @@ The help info. of docker should show up.
 
 We create a Docker swarm because this is needed by PWD:
 ```
-docker swarm init
+sudo docker swarm init
 ```
 
 ## Install Goland and Others
