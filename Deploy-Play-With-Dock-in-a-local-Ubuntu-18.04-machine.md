@@ -62,18 +62,20 @@ overlay
 xt_ipvs
 ```
 
-# Download PWD source files
+# Download PWD 
 
 ```
 git clone https://github.com/franela/play-with-docker  
-
-cd play-with-docker/  
 ```
+
+# Prepare software dependencies
+
+```
+cd play-with-docker/  
 
 # Download dependencies for go programs used by PWD
 # "./..." means start in the current directory ("./") and find all packages below that directory ("..."):
 go get -v -d -t ./...  
-```
 
 # Must go to this path first for remaining commands
 cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
@@ -95,5 +97,5 @@ docker-compose ps
 </pre>
 
 To test your installation: 
-* visit localhost in your browser
+* visit localhost in your browser: you should be able to see the welcome page and start the PWD from the browser
 * the default installation is accessible from local machine only.
