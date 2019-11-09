@@ -201,13 +201,19 @@ Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above
 3. Create ```l2``` container
 
 ```bash
+# Prepare golang path and environment
 mkdir ~/.go
 export GOPATH=$HOME/.go
 cd ~/freeCompilerCamp/play-with-compilers
+
+# Download dependencies of the go project used to program PWD
 go get -v -d -t ./...
 cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
+
+# Ensure all dependencies are met
 dep ensure
 cd $HOME/freeCompilerCamp/play-with-compilers
+
 docker-compose up
 ```
 The last step will fail but that's fine. It is only used to generate the ```l2``` docker container, which is required by next step.
