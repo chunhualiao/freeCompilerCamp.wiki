@@ -1,0 +1,96 @@
+The official installation doc is very limited. Here is the sequence which works for me:
+
+# Prerequisite 
+
+Ubuntu 18.04 LTS 
+
+# Install docker and docker compose
+
+```
+# Prepare apt repo for docker
+sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+sudo add-apt-repository    "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
+
+sudo apt-get update
+
+# Install docker 
+ sudo apt-get install docker-ce docker-ce-cli containerd.io 
+
+# Install docker compose: we will compose multiple docker based services
+
+ sudo apt-get install docker-compose 
+
+# add your ccurent account into docker group, so you don't need to use sudo to run docker commands
+
+sudo usermod -aG docker $USER
+
+# You may have to log out and log in again to make the group change effective. 
+
+ docker swarm init
+
+# Obtain the docker-in-docker image
+docker pull franela/dind
+
+```
+# Install go language 
+PWD is mostly written in go language. So we have to install golang. 
+
+```
+sudo apt install go-dep golang-go 
+
+# GOPATH is necessary to compile/run golang programs
+mkdir ~/.go
+export GOPATH=$HOME/.go  
+
+```
+vi ~/.bashrc to add "export GOPATH=$HOME/.go"
+
+# Linux kernel preparation
+PWD uses overlay and xt_ipvs kernel modules to work. 
+
+```
+sudo modprobe xt_ipvs overlay
+```
+You can add two lines into /etc/modules-load.d/modules.conf to automatically load the modules at boot time
+```
+overlay
+xt_ipvs
+```
+
+# Download PWD source files
+
+git clone https://github.com/franela/play-with-docker  
+
+cd play-with-docker/  
+
+# Download dependencies for go programs used by PWD
+```
+# "./..." means start in the current directory ("./") and find all packages below that directory ("..."):
+go get -v -d -t ./...  
+```
+
+
+# Must go to this path first for remaining commands
+cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
+
+# install all dependencies for this Go project
+# the PWD container is managed by a Go program
+dep ensure
+
+# run composed services in background 
+
+docker-compose up -d 
+
+# to see what is currently running
+docker-compose ps 
+
+</pre>
+
+To test your installation: 
+* visit localhost in your browser
+* the default installation is accessible from local machine only.
