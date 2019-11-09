@@ -117,35 +117,6 @@ export GOPATH=$HOME/.go
 
 ```
 
-## Install a web server
-
-install nginx or apache, not both. We use apace as an example:
-```bash
-sudo apt install apache2
-```
-If you want to know more, you can consult official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
-
-Test your apache installation
-```
-sudo systemctl status apache2
-```
-It should show that apache2 service is active on your machine.
-```
-apache2.service - LSB: Apache2 web server
-   Loaded: loaded (/etc/init.d/apache2; bad; vendor preset: enabled)
-  Drop-In: /lib/systemd/system/apache2.service.d
-           └─apache2-systemd.conf
-   Active: active (running) 
-```
-
-If not running, you can start the web service manually
-
-```
-sudo systemctl start apache2
-```
-
-You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
-
 ## Prepare proper domains 
 
 While you can use IP address to access your server, it is more convenient for users if you register your domain. 
@@ -266,6 +237,37 @@ docker restart pwd
 
 
 # Classroom Website Deployment
+
+## Install a web server
+This is need to deploy this class room website. 
+
+install nginx or apache, not both. We use apace as an example:
+```bash
+sudo apt install apache2
+```
+If you want to know more, you can consult official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
+
+Test your apache installation
+```
+sudo systemctl status apache2
+```
+It should show that apache2 service is active on your machine.
+```
+apache2.service - LSB: Apache2 web server
+   Loaded: loaded (/etc/init.d/apache2; bad; vendor preset: enabled)
+  Drop-In: /lib/systemd/system/apache2.service.d
+           └─apache2-systemd.conf
+   Active: active (running) 
+```
+
+If not running, you can start the web service manually
+
+```
+sudo systemctl start apache2
+```
+
+You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
+
 
 1. Setup domain
 
