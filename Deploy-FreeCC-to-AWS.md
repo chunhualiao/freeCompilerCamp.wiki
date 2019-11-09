@@ -177,7 +177,7 @@ sudo docker pull franela/dind
 franela/dind is a docker image named Play-With-Docker, gives you the experience of having a free Alpine Linux Virtual Machine in the cloud where you can build and run Docker containers and even create clusters with Docker features like Swarm Mode. Under the hood DIND or Docker-in-Docker is used to give the effect of multiple VMs/PCs. To know more, you can read
 * https://hub.docker.com/r/franela/dind/
 
-Or alternatively, a customized docker image can be provided instead. 
+Or alternatively, a customized docker image can be provided instead. We use a customized docker image with LLVM and ROSE installed and an user account without sudo priviledge for enhanced security. 
 
 An example to build FreeCC sandbox image is given.
 Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: 
