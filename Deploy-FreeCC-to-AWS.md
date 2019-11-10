@@ -245,8 +245,8 @@ In the code above, -e EXPIRY=1h is used to specify the expiration time for each 
 ## To test the server
 
 you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
-* Click "Start"  to start intances
-
+* If you click "Start"  to start intances, it will go to next webpage showing "No connection to server". This is expected since this installation method won't support this feature for now. 
+ 
 You can also check on the AWS server:
 ```
  docker container ls
