@@ -138,8 +138,6 @@ Total deployment time can range anywhere between 5-8 hours. Majority of the time
 cd ~
 git clone https://github.com/chunhualiao/freeCompilerCamp.git
 ```
-
-
 ## Prepare Docker image
 
 There are two options: using the default docker image, or using a customized one. 
@@ -185,7 +183,7 @@ flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to u
 ```
 Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above.  
 
-## Create ```l2``` container
+## Start PWD services
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
@@ -200,7 +198,21 @@ cd $HOME/freeCompilerCamp/play-with-compilers
 
 docker-compose up
 ```
-The last step will fail but that's fine. It is only used to generate the ```l2``` docker container, which is required by next step.
+
+Three serivces will be started
+* haproxy: frontend website, using port 80
+* l2: backend website, exposing three ports: 443 (https), 8022 (->22 ssh port) , 8053 (->53/tcp)
+* pwd: the PWD container, no exposed port
+
+You can check their status:
+```
+docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
+b7b2beb577c6        golang              "/bin/sh -c 'ssh-key…"   32 seconds ago      Up 29 seconds                                                                          pwd
+7b8536f902e3        haproxy             "/docker-entrypoint.…"   42 seconds ago      Up 30 seconds       0.0.0.0:80->8080/tcp                                               haproxy
+8f82793a350a        golang              "/bin/sh -c 'ssh-key…"   11 days ago         Up 41 seconds       0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
+```
+
 Remove generated ```pwd```container.
 ```bash
 docker stop pwd
