@@ -253,6 +253,8 @@ As you can see, the PWD container is running and listening at port 5010.
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```
+# we stop haproxy
+docker stop haproxy
 docker stop pwd
 docker restart pwd
 ```
@@ -268,10 +270,16 @@ sudo apt install apache2
 ```
 If you want to know more, you can consult official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
 
-Test your apache installation
+Start and test your apache installation
 ```
+sudo systemctl start apache2
 sudo systemctl status apache2
 ```
+If it reports errors, it is possible there is port conflict with PWD's haproxy web server. Try to stop it
+```
+docker stop haproxy
+```
+
 It should show that apache2 service is active on your machine.
 ```
 apache2.service - LSB: Apache2 web server
