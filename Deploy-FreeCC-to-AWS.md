@@ -213,8 +213,13 @@ b7b2beb577c6        golang              "/bin/sh -c 'ssh-key…"   32 seconds ag
 8f82793a350a        golang              "/bin/sh -c 'ssh-key…"   11 days ago         Up 41 seconds       0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
 ```
 
-Remove generated ```pwd```container.
+We only keep l2 container. 
+
 ```bash
+# we stop haproxy to avoid conflicting with apache web server used for class-room later.
+docker stop haproxy
+
+# we stop and remove pwd
 docker stop pwd
 docker rm pwd
 ```
@@ -253,8 +258,6 @@ As you can see, the PWD container is running and listening at port 5010.
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```
-# we stop haproxy
-docker stop haproxy
 docker stop pwd
 docker restart pwd
 ```
