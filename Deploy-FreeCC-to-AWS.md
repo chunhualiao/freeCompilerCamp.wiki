@@ -196,7 +196,7 @@ cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
 dep ensure
 cd $HOME/freeCompilerCamp/play-with-compilers
 
-docker-compose up
+docker-compose up -d
 ```
 
 Three serivces will be started
