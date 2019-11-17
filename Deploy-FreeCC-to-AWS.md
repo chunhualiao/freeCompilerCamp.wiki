@@ -118,7 +118,7 @@ While you can use IP address to access your server, it is more convenient for us
 
 For example,
 *  ```mydomain.com``` for the main entry, using gitpages customized domain name support
-* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  It is forwarded to IP:5010 OR mydomain.com:5010
+* ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  It is forwarded to mydomain.com:5010
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
 Here is some more info.
@@ -173,7 +173,7 @@ docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela
 
 Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
-## Setup playground domain or IP:port address
+## Setup playground domain
 
 Goto the play-with-compiler directory (```cd ~/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
 ```go
