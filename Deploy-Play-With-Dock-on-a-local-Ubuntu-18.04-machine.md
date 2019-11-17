@@ -127,7 +127,7 @@ c5941c74ce9a        haproxy             "/docker-entrypoint.…"   18 minutes ag
 # Using a domain name
 If you want to make your PWD installation visible to the outside, you have to do two additional steps
 * setup a domain name like lab.mydomain.com and let it point to the IP address of your server running PWD
-* edit config/config.go line 58, replace domain name value localhost to lab.mydomain.com
+* edit config/config.go line 58, replace PlaygroundDomain's value "localhost" with "lab.mydomain.com"
 
 # Troubleshooting
 
