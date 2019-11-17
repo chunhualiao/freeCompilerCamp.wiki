@@ -124,6 +124,11 @@ c5941c74ce9a        haproxy             "/docker-entrypoint.…"   18 minutes ag
 * visit localhost in your browser: you should be able to see the welcome page and start the PWD from the browser
 * the default installation is accessible from local machine only.
 
+# Using a domain name
+If you want to make your PWD installation visible to the outside, you have to do two additional steps
+* setup a domain name like lab.mydomain.com and let it point to the IP address of your server running PWD
+* edit config/config.go line 58, replace domain name value localhost to lab.mydomain.com
+
 # Troubleshooting
 
 GOPATH variable is not set.  
