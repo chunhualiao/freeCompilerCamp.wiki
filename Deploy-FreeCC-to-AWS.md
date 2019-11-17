@@ -10,17 +10,16 @@ FreeCompilerCamp (FreeCC) is composed of two parts,  both are dockerized:
 * the compiler classroom web server that contains the text tutorials and 
 * the Play-With-Compiler (PWC) server that contains the sandbox for users. 
 
-The classroom website is hosted by a ```Jekyll``` container on the port 5020:4000 (external port: internal port) 
-* Apache and Nginx are two popular open source web servers
+The classroom website is hosted using GitPages and Jekyll. 
+* https://github.com/freeCompilerCamp/freecompilercamp.github.io
 * Jekyll is a simple, extendable, static site generator. It accepts input text written in your favorite markup language and generate a corresponding static website. 
 
 The PWC server is hosted by a composite container on port 5010:3000 (external port:internal port). It's composed of three docker images 
-* ```haproxy```: the portal web site, with a welcome login page (using docker ID by default)
+* ```haproxy```: the portal web site, 
 * ```l2```: after login, the users will see this web interface to start and manage sessions, and to show a terminal
 * ```pwd```: the actual docker-in-docker terminal container 
 
-We only need to run ```l2```+ ```pwd``` to work with our main website. Then it won't conflict with our native apache http server.
-* HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
+HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
 # Prerequisite
 
