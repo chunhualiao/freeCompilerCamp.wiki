@@ -117,8 +117,7 @@ export GOPATH=$HOME/.go
 While you can use IP address to access your server, it is more convenient for users if you register your domain. 
 
 For example,
-*  ```mydomain.com``` for the main entry, the port 80 is forwarded to classroom.mydomain.com
-* ```classroom.mydomain.com``` for class room using text tutorials. It is forwarded to IP:5020 OR mydomain.com:5020
+*  ```mydomain.com``` for the main entry, using gitpages customized domain name support
 * ```lab.mydomain.com``` for PWC, the sandbox terminal using dockers.  It is forwarded to IP:5010 OR mydomain.com:5010
 Exactly how this can be done depends on the domain regstration company you use. Please Refer to their documentation to configure your domain and sub domain names. 
 
@@ -135,7 +134,7 @@ Total deployment time can range anywhere between 5-8 hours. Majority of the time
 # download the source code to proper folder.
 # here we use user home folder as example
 cd ~
-git clone https://github.com/chunhualiao/freeCompilerCamp.git
+git clone https://github.com/freeCompilerCamp/play-with-compiler
 ```
 ## Prepare Docker image
 
@@ -165,7 +164,7 @@ First two are used for environment preparation. The third one is to customize th
 
 After making proper changes, remove the current ```dind``` image if any and build a new one.
 ```bash
-cd ~/freeCompilerCamp/play-with-compilers/dockerfiles/dind
+cd ~/play-with-compilers/dockerfiles/dind
 docker image rm franela/dind
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fcc_docker:0.1 .
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_dind:0.1 .
@@ -176,16 +175,16 @@ Building of docker file might take a long time depending upon the complexity of 
 
 ## Setup playground domain or IP:port address
 
-Goto the play-with-compiler directory (```cd ~/freeCompilerCamp/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
+Goto the play-with-compiler directory (```cd ~/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
 ```go
 flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
 ```
-Change ```localhost``` to ```lab.mydomain.com``` or ```IP:5010```mentioned above.  
+Change ```localhost``` to ```lab.mydomain.com```.  
 
 ## Start PWD services
 
 ```bash
-cd ~/freeCompilerCamp/play-with-compilers
+cd ~/play-with-compilers
 
 # Download dependencies of the go project used to program PWD
 go get -v -d -t ./...
@@ -193,7 +192,7 @@ cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
 
 # Ensure all dependencies are met
 dep ensure
-cd $HOME/freeCompilerCamp/play-with-compilers
+cd $HOME/play-with-compilers
 
 docker-compose up -d
 ```
@@ -212,18 +211,8 @@ b7b2beb577c6        golang              "/bin/sh -c 'ssh-key…"   32 seconds ag
 8f82793a350a        golang              "/bin/sh -c 'ssh-key…"   11 days ago         Up 41 seconds       0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
 ```
 
-We only keep l2 container. 
-
-```bash
-# we stop haproxy to avoid conflicting with apache web server used for class-room later.
-docker stop haproxy
-
-# we stop and remove pwd
-docker stop pwd
-docker rm pwd
-```
-
-## Start the PWC server
+## Optional manual start the PWC server
+TODO: how to configure these things when docker-compose is used. 
 
 ```bash
 cd ~/freeCompilerCamp/play-with-compilers
@@ -243,7 +232,7 @@ In the code above, -e EXPIRY=1h is used to specify the expiration time for each 
 
 ## To test the server
 
-you can access lab.yourdomain.com or IP_address:5010. The "Play with Docker" frontpage should show up. 
+you can access lab.yourdomain.com. The "Play with Docker" frontpage should show up. 
 * If you click "Start"  to start intances, it will go to next webpage showing "No connection to server". This is expected since this installation method won't support this feature for now. 
  
 You can also check on the AWS server:
@@ -262,43 +251,7 @@ docker restart pwd
 ```
 
 # Classroom Website Deployment
-
-## Install a web server
-This is need to deploy this class room website. 
-
-install nginx or apache, not both. We use apace as an example:
-```bash
-sudo apt install apache2
-```
-If you want to know more, you can consult official website of Ubuntu on how to install [Apache2](https://help.ubuntu.com/lts/serverguide/httpd.html#http-installation)
-
-Start and test your apache installation
-```
-sudo systemctl start apache2
-sudo systemctl status apache2
-```
-If it reports errors, it is possible there is port conflict with PWD's haproxy web server. Try to stop it
-```
-docker stop haproxy
-```
-
-It should show that apache2 service is active on your machine.
-```
-apache2.service - LSB: Apache2 web server
-   Loaded: loaded (/etc/init.d/apache2; bad; vendor preset: enabled)
-  Drop-In: /lib/systemd/system/apache2.service.d
-           └─apache2-systemd.conf
-   Active: active (running) 
-```
-
-If not running, you can start the web service manually
-
-```
-sudo systemctl start apache2
-```
-
-You can also open a web browser and access your AWS instance's public IP. It should display the Apache2 Ubuntu Default Page.
-
+GitPages is used to host the classroom website now.
 
 ## Setup domain
 
@@ -306,45 +259,13 @@ Check the configuration file ```compiler-classroom\_config.yml and go to the lin
 ```
 url: "http://mydomain.com"
 ```
-Or using IP:port format instead
-```
-url: http://IP:5020
-```
 
 Check the line starting with ```pwdurl:```. The domain for the PWC server should be added.
 ```
 pwdurl: http://lab.mydomain.com
 ```
-Or using IP:port format instead
-```
-pwdurl: http://IP:5010
-```
-
-## Start the compiler classroom server
-
-This server uses Jekyll to convert tutorials written in Markdown format to static webpages. It is designed to be accessible via the port 5020.  
-
-```bash
-cd ~/freeCompilerCamp/compiler-classroom 
-docker-compose up -d
-```
-Test the main site: access http://IP:5020  or domain:5020
-
-Or you can check the container running the website, on the AWS machine
-```
-docker container ls
-CONTAINER ID        IMAGE                             COMMAND                  CREATED             STATUS              PORTS                                           NAMES
-d0f1a300ebe8        jekyll/jekyll:3                   "/usr/jekyll/bin/ent…"   42 minutes ago      Up About a minute   35729/tcp, 0.0.0.0:5020->4000/tcp               compilerclassroom_jekyll_1
-```
-As you can see, the Jekyll web server is running and listening to port 5020. 
-
-You can use the following command to restart the Jekyll server
-```
-docker-compose restart
-```
-
 ## Testing
-Go to URL  IP:5020 in your browser. 
+Go to mydomain.come in your browser. Your classroom website should show up.
 
 # Reference
 
