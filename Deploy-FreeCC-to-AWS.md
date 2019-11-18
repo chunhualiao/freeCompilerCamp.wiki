@@ -203,6 +203,28 @@ After building the customized docker image, we need to set PWC to use this parti
 
 Change the default ```franela/dind``` to ```fcc_final:0.1``` or any other your own docker image tag.
 
+## Setup example
+
+Please check the following modification we made for reference. Since our server uses Apache to listen to port 80, we use the port 5010 instead for this specific purpose.
+
+```
+diff -r /home/ubuntu/play-with-docker/api.go play-with-docker/api.go
+55c55
+<       playground := types.Playground{Domain: config.PlaygroundDomain, DefaultDinDInstanceImage: "franela/dind", AvailableDinDInstanceImages: []string{"franela/dind"}, AllowWindowsInstances: config.NoWindows, DefaultSessionDuration: d, Tasks: []string{".*"}, Extras: map[string]interface{}{"LoginRedirect": "http://localhost:3000"}}
+---
+>     playground := types.Playground{Domain: config.PlaygroundDomain, DefaultDinDInstanceImage: "freecompilercamp/pwc:1.0", AvailableDinDInstanceImages: []string{"freecompilercamp/pwc:1.0"}, AllowWindowsInstances: config.NoWindows, DefaultSessionDuration: d, Tasks: []string{".*"}, Extras: map[string]interface{}{"LoginRedirect": "http://localhost:3000"}}
+diff -r /home/ubuntu/play-with-docker/config/config.go play-with-docker/config/config.go
+58c58
+<       flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
+---
+>       flag.StringVar(&PlaygroundDomain, "playground-domain", "lab.freecompilercamp.org:5010", "Domain to use for the playground")
+diff -r /home/ubuntu/play-with-docker/docker-compose.yml play-with-docker/docker-compose.yml
+7c7
+<             - "80:8080"
+---
+>             - "5010:8080"
+```
+
 ## Start PWD services
 
 ```bash
