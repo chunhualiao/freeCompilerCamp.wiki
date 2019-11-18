@@ -28,7 +28,7 @@ With the following configuration
 * OS: Ubuntu 18.04  
 * t2.xlarge, more cpus/memory, better, if you can afford it
 * 20 GB SSD, more is better
-* Network Security group: open ssh (22), http (80), https(443) and two more Custom TCP ports 5010, 5020 for inbound traffic
+* Network Security group: open ssh (22), http (80), https(443) and one more Custom TCP ports 5010 for inbound traffic
 
 Read more about how to configure the network security group and assign your instance's network settings to use it:
 * https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html
