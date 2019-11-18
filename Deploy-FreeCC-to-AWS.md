@@ -155,7 +155,7 @@ If you'd like to create your own docker image from scratch, please check https:/
 ## Setup GO environment
 
 ```bash
-cd ~/play-with-compilers
+cd ~/play-with-compiler
 
 # Download dependencies of the go project used to program PWD
 go get -v -d -t ./...
@@ -207,7 +207,7 @@ diff -r /home/ubuntu/play-with-docker/docker-compose.yml play-with-docker/docker
 ## Start PWD services
 
 ```bash
-cd $HOME/play-with-compilers
+cd $HOME/play-with-compiler
 docker-compose up -d
 ```
 
@@ -242,7 +242,7 @@ As you can see, the HAPROXY container is running and listening at port 80.
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```bash
-cd $HOME/play-with-compilers
+cd $HOME/play-with-compiler
 docker-compose restart
 ```
 
