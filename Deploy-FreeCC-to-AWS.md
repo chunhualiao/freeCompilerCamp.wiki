@@ -233,10 +233,11 @@ You can also check on the AWS server:
 ```
  docker container ls
 CONTAINER ID        IMAGE                             COMMAND                  CREATED             STATUS              PORTS                                           NAMES
-251ad71e390c        franela/dind                      "dockerd-entrypoint.…"   About an hour ago   Up About an hour    2375-2376/tcp                                   bmrruik7_bmrruls7n35g00eq19v0
-ec33da70f950        franela/play-with-docker:latest   "./play-with-docker …"   About an hour ago   Up 5 seconds        0.0.0.0:5010->3000/tcp, 0.0.0.0:443->3001/tcp   pwd
+f2c82b1a85b1        golang              "/bin/sh -c 'ssh-key…"   About an hour ago   Up About an hour                                                                       pwd
+cb1d60dcee45        golang              "/bin/sh -c 'ssh-key…"   About an hour ago   Up About an hour    0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
+004331c0ab3e        haproxy             "/docker-entrypoint.…"   About an hour ago   Up About an hour    0.0.0.0:80->8080/tcp                                               haproxy
 ```
-As you can see, the PWD container is running and listening at port 5010. 
+As you can see, the HAPROXY container is running and listening at port 5010. 
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```
