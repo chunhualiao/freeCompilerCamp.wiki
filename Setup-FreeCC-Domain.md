@@ -6,7 +6,7 @@ List
 * mydomain.com for the main entry, used by GitPages, as shown at https://github.com/freeCompilerCamp/freecompilercamp.github.io/blob/master/CNAME
 * lab.mydomain.com for PWC, the sandbox terminal using dockers, running on an AWS machine with <aws_ip>. It is forwarded to mydomain.com:5010 
 
-## Point FreeCC domain to ```<aws_ip>```
+## Setting Up FreeCC domains 
 
 On the Godaddy website, go to the DNS setting of ```freecompilercamp.org```. Add new records and values
 * ```@```, It refers to domains ```freecompilercamp.org```.,  value set to ```<github_ip>```, Type A
