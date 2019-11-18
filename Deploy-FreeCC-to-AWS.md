@@ -144,19 +144,12 @@ Let's see how to use the default one first:
 
 PWC sandbox can use the default docker image as follows.
 ```bash
-docker pull franela/dind
+docker pull freecompilercamp/pwc:1.0
 ```
 
-franela/dind is a docker image named Play-With-Docker, gives you the experience of having a free Alpine Linux Virtual Machine in the cloud where you can build and run Docker containers and even create clusters with Docker features like Swarm Mode. Under the hood DIND or Docker-in-Docker is used to give the effect of multiple VMs/PCs. To know more, you can read
-* https://hub.docker.com/r/franela/dind/
+We use a customized docker image with LLVM and ROSE installed and a user account without sudo priviledge for enhanced security. The size of this image is about 13GB. It may take a while to download from DockerHub.
 
-However, the default image exposes sudo priviledge to visitors. Visitors can mount host device in RW mode and cause damages. As mentioned by the author of PWD, this is intentional. '''The environment in play-with-docker.com has some extra security and scalability features which are not part of the open source project. If you want to know more about enterprise pricing..''' [Issue 366](https://github.com/play-with-docker/play-with-docker/issues/366)
-
-Or alternatively, a customized docker image can be provided instead. We use a customized docker image with LLVM and ROSE installed and an user account without sudo priviledge for enhanced security. This image can be downloaded from DockerHub.
-
-```docker pull freecompilercamp/pwc:1.0```.
-
-If you'd like to create your own image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
+If you'd like to create your own docker image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
 
 
 ## Setup GO environment
