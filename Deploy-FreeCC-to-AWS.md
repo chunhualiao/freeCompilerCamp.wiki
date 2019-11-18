@@ -153,7 +153,8 @@ franela/dind is a docker image named Play-With-Docker, gives you the experience 
 However, the default image exposes sudo priviledge to visitors. Visitors can mount host device in RW mode and cause damages. As mentioned by the author of PWD, this is intentional. '''The environment in play-with-docker.com has some extra security and scalability features which are not part of the open source project. If you want to know more about enterprise pricing..''' [Issue 366](https://github.com/play-with-docker/play-with-docker/issues/366)
 
 Or alternatively, a customized docker image can be provided instead. We use a customized docker image with LLVM and ROSE installed and an user account without sudo priviledge for enhanced security. This image can be downloaded from DockerHub.
-```git pull freecompilercamp/pwc:1.0```.
+
+```sudo docker pull freecompilercamp/pwc:1.0```.
 
 If you'd like to create your own image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
 
