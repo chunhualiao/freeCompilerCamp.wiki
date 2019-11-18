@@ -168,20 +168,12 @@ cd ~/play-with-compilers/dockerfiles/dind
 docker image rm franela/dind
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fcc_docker:0.1 .
 docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_dind:0.1 .
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t franela/dind .
+docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t fcc_final:0.1 .
 ```
 
 Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
-## Setup playground domain
-
-Goto the play-with-compiler directory (```cd ~/play-with-compilers```) and check the configuration file ```config\config.go``` and go to the following line.
-```go
-flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
-```
-Change ```localhost``` to ```lab.mydomain.com```.  
-
-## Start PWD services
+## Setup GO environment
 
 ```bash
 cd ~/play-with-compilers
@@ -192,8 +184,29 @@ cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
 
 # Ensure all dependencies are met
 dep ensure
-cd $HOME/play-with-compilers
+```
+It will import required modules from the original play-with-docker repository. Therefore, some configuration changes won't be effective. We need to make the modifications manually inside ```$GOPATH/src/github.com/play-with-docker/play-with-docker```.
 
+## Setup playground domain
+
+Go to the play-with-docker directory (```$GOPATH/src/github.com/play-with-docker/play-with-docker```) and check the configuration file ```config/config.go``` and go to the following line.
+```go
+flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
+```
+Change ```localhost``` to ```lab.mydomain.com```.
+
+## Setup the customized docker image
+
+After building the customized docker image, we need to set PWC to use this particular image. To do this, go to the play-with-docker directory (```$GOPATH/src/github.com/play-with-docker/play-with-docker```) and check the file ```./api.go```. Go to the following line.
+
+```playground := types.Playground{Domain: config.PlaygroundDomain, DefaultDinDInstanceImage: "franela/dind", AvailableDinDInstanceImages: []string{"franela/dind"}, AllowWindowsInstances: config.NoWindows, DefaultSessionDuration: d, Tasks: []string{".*"}, Extras: map[string]interface{}{"LoginRedirect": "http://localhost:3000"}}```
+
+Change the default ```franela/dind``` to ```fcc_final:0.1``` or any other your own docker image tag.
+
+## Start PWD services
+
+```bash
+cd $HOME/play-with-compilers
 docker-compose up -d
 ```
 
@@ -211,29 +224,10 @@ b7b2beb577c6        golang              "/bin/sh -c 'ssh-key…"   32 seconds ag
 8f82793a350a        golang              "/bin/sh -c 'ssh-key…"   11 days ago         Up 41 seconds       0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
 ```
 
-## Optional manual start the PWC server
-TODO: how to configure these things when docker-compose is used. 
-
-```bash
-cd ~/freeCompilerCamp/play-with-compilers
-docker run -d \
-        -e DIND_IMAGE=franela/dind \
-        -e GOOGLE_RECAPTCHA_DISABLED=true \
-        -e MAX_PROCESSES=10000 \
-        -e EXPIRY=2h \
-        --name pwd \
-        -p 5010:3000 \
-        -p 443:3001 \
-        -v /var/run/docker.sock:/var/run/docker.sock -v sessions:/app/pwd/ \
-        --restart always \
-        franela/play-with-docker:latest ./play-with-docker --name pwd --cname host1 --save ./pwd/sessions
-```
-In the code above, -e EXPIRY=1h is used to specify the expiration time for each terminal, we changed it from the default 4h to 2h.
-
 ## To test the server
 
 you can access lab.yourdomain.com. The "Play with Docker" frontpage should show up. 
-* If you click "Start"  to start intances, it will go to next webpage showing "No connection to server". This is expected since this installation method won't support this feature for now. 
+* If you click "Start"  to start instances, it will go to the next webpage showing "No connection to server". This is expected since this installation method won't support this feature for now. 
  
 You can also check on the AWS server:
 ```
