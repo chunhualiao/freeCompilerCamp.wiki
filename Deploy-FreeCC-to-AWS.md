@@ -237,7 +237,7 @@ f2c82b1a85b1        golang              "/bin/sh -c 'ssh-key…"   About an hour
 cb1d60dcee45        golang              "/bin/sh -c 'ssh-key…"   About an hour ago   Up About an hour    0.0.0.0:443->443/tcp, 0.0.0.0:8022->22/tcp, 0.0.0.0:8053->53/tcp   l2
 004331c0ab3e        haproxy             "/docker-entrypoint.…"   About an hour ago   Up About an hour    0.0.0.0:80->8080/tcp                                               haproxy
 ```
-As you can see, the HAPROXY container is running and listening at port 5010. 
+As you can see, the HAPROXY container is running and listening at port 80. 
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
 ```
