@@ -241,9 +241,9 @@ cb1d60dcee45        golang              "/bin/sh -c 'ssh-key…"   About an hour
 As you can see, the HAPROXY container is running and listening at port 80. 
 
 If you want to stop or restart the PWD server, you can use one of the following command lines
-```
-docker stop pwd
-docker restart pwd
+```bash
+cd $HOME/play-with-compilers
+docker-compose restart
 ```
 
 # Classroom Website Deployment
