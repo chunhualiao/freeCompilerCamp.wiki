@@ -3,16 +3,15 @@ The FreeCC domain ```freecompilercamp.org``` is managed on GoDaddy. Assume the I
 # Two Domain Names
 
 List
-* mydomain.com for the main entry, the port 80 is forwarded to classroom.mydomain.com
-* lab.mydomain.com for PWC, the sandbox terminal using dockers. It is forwarded to mydomain.com:5010 
-
-You can host them on a single machine or multiple machines.
+* mydomain.com for the main entry, used by GitPages, as shown at https://github.com/freeCompilerCamp/freecompilercamp.github.io/blob/master/CNAME
+* lab.mydomain.com for PWC, the sandbox terminal using dockers, running on an AWS machine with <aws_ip>. It is forwarded to mydomain.com:5010 
 
 ## Point FreeCC domain to ```<aws_ip>```
 
 On the Godaddy website, go to the DNS setting of ```freecompilercamp.org```. Add new records and values
-* ```@```, It refers to domains ```freecompilercamp.org```.,  value set to ```<aws_ip>```, Type A
-* ```www``` ,  this is for ```www.freecompilercamp.org```, value set to @, Type A
+* ```@```, It refers to domains ```freecompilercamp.org```.,  value set to ```<github_ip>```, Type A
+  * github IPs have four values. So four entries are needed. 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+* ```www``` ,  this is for ```www.freecompilercamp.org```, value set to ```freecompilercamp.github.io```, Type CNAME, pointing GitPages
 * ```lab``` , this is for lab.freecompilercamp.org, used for hosting the PWC engine, value set to ```<aws_ip>```, Type A
 * ```.lab``` , value set to ```<aws_ip>```
 Keep the rest sections as default values. Save and wait for one hour or more until the entries take effect.
