@@ -126,7 +126,7 @@ Here is some more info.
 
 # Play-With-Compiler Deployment
 
-Total deployment time can range anywhere between 5-8 hours. Majority of the time will be spent in building the docker files. Rest of the time is spent in making sure of all prerequisites and other deployment steps.
+Total deployment time can range anywhere for about one hour. The time will be spent in making sure of all prerequisites and other deployment steps.
 
 ## Clone FreeCC repository
 
