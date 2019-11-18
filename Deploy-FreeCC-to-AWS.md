@@ -152,26 +152,11 @@ franela/dind is a docker image named Play-With-Docker, gives you the experience 
 
 However, the default image exposes sudo priviledge to visitors. Visitors can mount host device in RW mode and cause damages. As mentioned by the author of PWD, this is intentional. '''The environment in play-with-docker.com has some extra security and scalability features which are not part of the open source project. If you want to know more about enterprise pricing..''' [Issue 366](https://github.com/play-with-docker/play-with-docker/issues/366)
 
-Or alternatively, a customized docker image can be provided instead. We use a customized docker image with LLVM and ROSE installed and an user account without sudo priviledge for enhanced security. 
+Or alternatively, a customized docker image can be provided instead. We use a customized docker image with LLVM and ROSE installed and an user account without sudo priviledge for enhanced security. This image can be downloaded from DockerHub.
+```git pull freecompilercamp/pwc:1.0```.
 
-An example to build FreeCC sandbox image is given.
-Under ```/play-with-compilers/dockerfiles/dind/```, there are three Dockerfile: 
-* [Dockerfile.base](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.base), 
-* [Dockerfile.middle](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.middle), and 
-* [Dockerfile.dind](https://github.com/chunhualiao/freeCompilerCamp/blob/master/play-with-compilers/dockerfiles/dind/Dockerfile.dind). 
+If you'd like to create your own image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
 
-First two are used for environment preparation. The third one is to customize the sandbox.
-
-After making proper changes, remove the current ```dind``` image if any and build a new one.
-```bash
-cd ~/play-with-compilers/dockerfiles/dind
-docker image rm franela/dind
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.base -t fcc_docker:0.1 .
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.middle -t fcc_dind:0.1 .
-docker build --build-arg docker_storage_driver=vfs -f Dockerfile.dind -t fcc_final:0.1 .
-```
-
-Building of docker file might take a long time depending upon the complexity of the docker file. Our `Dockerfile.dind` contains commands for downloading and building Clang/LLVM and ROSE compilers. Building this docker file will take around 4-6 hours based upon the speed of your system.
 
 ## Setup GO environment
 
@@ -201,7 +186,7 @@ After building the customized docker image, we need to set PWC to use this parti
 
 ```playground := types.Playground{Domain: config.PlaygroundDomain, DefaultDinDInstanceImage: "franela/dind", AvailableDinDInstanceImages: []string{"franela/dind"}, AllowWindowsInstances: config.NoWindows, DefaultSessionDuration: d, Tasks: []string{".*"}, Extras: map[string]interface{}{"LoginRedirect": "http://localhost:3000"}}```
 
-Change the default ```franela/dind``` to ```fcc_final:0.1``` or any other your own docker image tag.
+Change the default ```franela/dind``` to ```freecompilercamp/pwc:1.0```.
 
 ## Setup example
 
