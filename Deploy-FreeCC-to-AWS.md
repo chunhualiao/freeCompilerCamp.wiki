@@ -138,20 +138,16 @@ cd ~
 git clone https://github.com/freeCompilerCamp/play-with-compiler
 ```
 ## Prepare Docker image
+We customized the default PWD's docker image to 
+* install both ROSE and Clang/LLVM compilers on Ubuntu 16.04.
+* The image also has a user account without sudo priviledge for enhanced security. 
+* The size of this image is about 13GB. It may take a while to download from DockerHub.
 
-There are two options: using the default docker image, or using a customized one. 
-
-Let's see how to use the default one first:
-
-PWC sandbox can use the default docker image as follows.
+You can get our docker image for the PWC sandbox as follows.
 ```bash
 docker pull freecompilercamp/pwc:1.0
 ```
-
-We use a customized docker image with LLVM and ROSE installed and a user account without sudo priviledge for enhanced security. The size of this image is about 13GB. It may take a while to download from DockerHub.
-
-If you'd like to create your own docker image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
-
+If for whatever reason, you'd like to create your own docker image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
 
 ## Setup GO environment
 
