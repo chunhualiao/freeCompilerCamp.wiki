@@ -1,4 +1,31 @@
-# Single server hosting both training website and sandbox
+# 1. GitHub Pages hosting training website and a server hosting sandbox
+
+### Training website
+
+Maintain the GitHub repository of the training website. It will regenerate the website automatically.
+
+### Start PWC
+
+```bash
+# enter play-with-compiler root folder
+docker-compose up -d
+```
+
+### Stop PWC
+
+```bash
+# enter play-with-compiler root folder
+docker-compose stop
+```
+
+### Restart PWC
+
+```bash
+# enter play-with-compiler root folder
+docker-compose restart
+```
+
+# 2. Single server hosting both training website and sandbox
 
 ### Start PWC for the first time
 
@@ -59,3 +86,4 @@ docker-compose up -d
 # enter freeCC/compiler-classroom folder.
 docker-compose restart
 ```
+
