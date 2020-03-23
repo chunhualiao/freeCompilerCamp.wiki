@@ -39,7 +39,8 @@ sudo usermod -aG docker $USER
  docker swarm init
 
 # If you get error from the previous command, try to run the following command and re-run the previous command.
-sudo chmod 666 /var/run/docker.sock
+
+ sudo chmod 666 /var/run/docker.sock
 
 # Obtain the docker-in-docker image
 docker pull franela/dind
