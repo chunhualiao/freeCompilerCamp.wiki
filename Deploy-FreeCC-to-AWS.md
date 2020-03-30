@@ -1,4 +1,4 @@
-# Introduction
+# 1. Introduction
 
 Before you get started, you may want to quickly review the important concepts involved in deploying this system since many different technologies are invovled. All the technical jargons can be very confusing to beginners. 
 * [Glossary](https://github.com/chunhualiao/freeCompilerCamp/wiki/Glossary)
@@ -22,7 +22,7 @@ The PWC server is hosted by a composite container on port 5010:3000 (external po
 
 HAProxy is free, open source software that provides a high availability load balancer and proxy server for TCP and HTTP-based applications that spreads requests across multiple servers. It is written in C and has a reputation for being fast and efficient.
 
-# Prerequisite
+# 2. Prerequisite
 
 ## An Instance on AWS
 With the following configuration
@@ -125,7 +125,7 @@ Exactly how this can be done depends on the domain regstration company you use. 
 Here is some more info.
 * https://github.com/chunhualiao/freeCompilerCamp/wiki/Setup-FreeCC-Domain
 
-# Play-With-Compiler Deployment
+# 3. Play-With-Compiler Deployment
 
 Total deployment time can range anywhere for about one hour. The time will be spent in making sure of all prerequisites and other deployment steps.
 
@@ -243,7 +243,7 @@ cd $HOME/play-with-compiler
 docker-compose restart
 ```
 
-# Classroom Website Deployment
+# 4. Classroom Website Deployment
 GitPages is used to host the classroom website now.
 
 ## Setup domain
@@ -260,7 +260,7 @@ pwdurl: http://lab.mydomain.com
 ## Testing
 Go to mydomain.come in your browser. Your classroom website should show up.
 
-# Reference
+# 5. Reference
 
 [Official guide of PWD deployment](https://github.com/play-with-docker/play-with-docker/blob/master/README.md)
 
