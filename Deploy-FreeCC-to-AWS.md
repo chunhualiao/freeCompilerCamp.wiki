@@ -244,9 +244,16 @@ docker-compose restart
 ```
 
 # 4. Classroom Website Deployment
-GitPages is used to host the classroom website now.
+
+The classroom website is hosted using Github Pages.  We recommend to use Github Pages instead maintaining your own web server to save time and resources. The classroom's website content is managed by a git repo, https://github.com/freeCompilerCamp/freecompilercamp.github.io .  
+
+In general, Github Pages uses a specially named git repo (e.g. https://github.com/username/username.github.io ). 
+* Once you push content to the repo. Github will automatically convert the repo's content into website pages.  The website's default URL will be http://username.github.io . 
+* "username" can be a personal user account or organization account (preferred). You should create the account first before you can create username.github.io within that account. 
 
 ## Setup domain
+
+Besides using the default free domain name (e.g. http://username.github.io) provided by github, you can use your own domain name for your classroom website. 
 
 Check the configuration file ```compiler-classroom\_config.yml and go to the line starting with ```url:```. The domain for the main website should be filled here.
 ```
