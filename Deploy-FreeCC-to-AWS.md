@@ -102,16 +102,15 @@ And then logout and login the user once. This is needed to make sure the user is
 
 ## Install Goland and Others
 
-Install golang-go and go-dep because we need it later for the Play With Docker dependencies. Also Install docker-compose because we need it later to start Play With Docker. 
+Install golang-go 1.14+ because we need it later for the Play With Docker dependencies.
+https://golang.org/dl/
+
+Also Install docker-compose because we need it later to start Play With Docker. 
 
 ```bash
-sudo apt install go-dep golang-go docker-compose
-
-# Prepare golang path and environment
-mkdir ~/.go
-export GOPATH=$HOME/.go
-
+sudo apt install docker-compose
 ```
+
 
 ## Prepare proper domains 
 
@@ -145,7 +144,7 @@ We customized the default PWD's docker image to
 
 You can get our docker image for the PWC sandbox as follows.
 ```bash
-docker pull freecompilercamp/pwc:1.0
+docker pull freecompilercamp/pwc:18.04
 ```
 If for whatever reason, you'd like to create your own docker image from scratch, please check https://github.com/chunhualiao/freeCompilerCamp/wiki/Docker-Files.
 
@@ -155,17 +154,13 @@ If for whatever reason, you'd like to create your own docker image from scratch,
 cd ~/play-with-compiler
 
 # Download dependencies of the go project used to program PWD
-go get -v -d -t ./...
-cd $HOME/.go/src/github.com/play-with-docker/play-with-docker
-
-# Ensure all dependencies are met
-dep ensure
+go mod vendor
 ```
-It will import required modules from the original play-with-docker repository. Therefore, some configuration changes won't be effective. We need to make the modifications manually inside ```$GOPATH/src/github.com/play-with-docker/play-with-docker```.
+We could make some modifications manually based on the needs.
 
 ## Setup playground domain
 
-Go to the play-with-docker directory (```$GOPATH/src/github.com/play-with-docker/play-with-docker```) and check the configuration file ```config/config.go``` and go to the following line.
+Check the configuration file ```config/config.go``` and go to the following line.
 ```go
 flag.StringVar(&PlaygroundDomain, "playground-domain", "localhost", "Domain to use for the playground")
 ```
@@ -173,7 +168,7 @@ Change ```localhost``` to ```lab.mydomain.com```.
 
 ## Setup the customized docker image
 
-After building the customized docker image, we need to set PWC to use this particular image. To do this, go to the play-with-docker directory (```$GOPATH/src/github.com/play-with-docker/play-with-docker```) and check the file ```./api.go```. Go to the following line.
+After building the customized docker image, we need to set PWC to use this particular image. To do this, check the file ```./api.go```. Go to the following line.
 
 ```playground := types.Playground{Domain: config.PlaygroundDomain, DefaultDinDInstanceImage: "franela/dind", AvailableDinDInstanceImages: []string{"franela/dind"}, AllowWindowsInstances: config.NoWindows, DefaultSessionDuration: d, Tasks: []string{".*"}, Extras: map[string]interface{}{"LoginRedirect": "http://localhost:3000"}}```
 
@@ -242,6 +237,15 @@ If you want to stop or restart the PWD server, you can use one of the following 
 cd $HOME/play-with-compiler
 docker-compose restart
 ```
+
+## To take down the server
+
+```bash
+cd $HOME/play-with-compiler
+docker-compose down --volumes
+```
+
+It will stop PWC completely and remove the created storage and networks used by docker.
 
 # 4. Classroom Website Deployment
 
