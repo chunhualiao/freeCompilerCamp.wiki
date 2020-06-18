@@ -1,1 +1,1 @@
-Content is moved to https://github.com/chunhualiao/freeCompilerCamp/blob/master/CONTRIBUTING.md
+Content is moved to https://github.com/freeCompilerCamp/freecompilercamp.github.io/blob/master/contribute.md
