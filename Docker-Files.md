@@ -38,15 +38,21 @@ docker build -f Dockerfile.rose-debug -t freecompilercamp/pwc:rose-debug .
 
 # Push/Update docker images on Docker Hub
 
-The docker images above are built and stored locally. They can be pushed to Docker Hub to let others use. Please note that the uploading docker image will overwrite the older version if it exists on Docker Hub.
+The docker images above are built and stored locally. They can be pushed to Docker Hub to let others use it. Please note that the uploading docker image will overwrite the older version if it exists on Docker Hub.
 
-Given the docker image `freecompilercamp/pwc:rose-debug` we just build:
+Given the docker image `freecompilercamp/pwc:rose-debug` we just build, and a Docker Hub account can write to the repository `freecompilercamp/pwc`:
 
 ```bash
-# Login Docker Hub
+# login to the Docker Hub account having proper write access
 docker login
 # Push the docker image
 docker push freecompilercamp/pwc:rose-debug
+```
+
+Now the local version of docker image `freecompilercamp/pwc:rose-debug` has been pushed to Docker Hub. Other users can get this particular docker image using:
+
+```bash
+docker pull freecompilercamp/pwc:rose-debug
 ```
 
 
